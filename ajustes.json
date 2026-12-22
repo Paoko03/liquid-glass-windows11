@@ -627,7 +627,7 @@
                                      {
                                          "n":  "controlStyles[4].styles[2]",
                                          "t":  "String",
-                                         "v":  "RenderTransform:=\u003cTranslateTransform X=\"22\" /\u003e"
+                                         "v":  "RenderTransform:=\u003cTranslateTransform X=\"9\" /\u003e"
                                      },
                                      {
                                          "n":  "controlStyles[4].target",
