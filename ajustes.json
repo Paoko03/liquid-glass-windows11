@@ -1,0 +1,1366 @@
+{
+    "windhawk":  "1.7.3",
+    "mods":  [
+                 {
+                     "id":  "windows-11-taskbar-styler",
+                     "version":  "1.11.2",
+                     "sha256":  "91FF9039DFB79DD0C838DDAB448329C7C5A8FEA48919F3E6363387D3E2380E23",
+                     "ajustes":  [
+                                     {
+                                         "n":  "clickThroughTaskbar",
+                                         "t":  "DWord",
+                                         "v":  0
+                                     },
+                                     {
+                                         "n":  "controlStyles[0].styles[0]",
+                                         "t":  "String",
+                                         "v":  "Width=140"
+                                     },
+                                     {
+                                         "n":  "controlStyles[0].styles[1]",
+                                         "t":  "String",
+                                         "v":  "Margin=0,0,-140,0"
+                                     },
+                                     {
+                                         "n":  "controlStyles[0].target",
+                                         "t":  "String",
+                                         "v":  "Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater \u003e Taskbar.AugmentedEntryPointButton"
+                                     },
+                                     {
+                                         "n":  "controlStyles[1].styles[0]",
+                                         "t":  "String",
+                                         "v":  "RequestedTheme=2"
+                                     },
+                                     {
+                                         "n":  "controlStyles[1].styles[1]",
+                                         "t":  "String",
+                                         "v":  "RenderTransform:=\u003cTranslateTransform X=\"{{containerGridWidth-20-trayWidth-140+(2)}}\" /\u003e"
+                                     },
+                                     {
+                                         "n":  "controlStyles[1].styles[2]",
+                                         "t":  "String",
+                                         "v":  "Visibility={{containerGridWidth\u003c1100?`Collapsed`:`Visible`}}"
+                                     },
+                                     {
+                                         "n":  "controlStyles[1].target",
+                                         "t":  "String",
+                                         "v":  "Taskbar.AugmentedEntryPointButton#AugmentedEntryPointButton"
+                                     },
+                                     {
+                                         "n":  "controlStyles[10].styles[0]",
+                                         "t":  "String",
+                                         "v":  "Fill@Inactive=#99FFFFFF"
+                                     },
+                                     {
+                                         "n":  "controlStyles[10].target",
+                                         "t":  "String",
+                                         "v":  "Grid#IconPanel@RunningIndicatorStates \u003e Rectangle, Taskbar.TaskListLabeledButtonPanel@RunningIndicatorStates \u003e Rectangle"
+                                     },
+                                     {
+                                         "n":  "controlStyles[11].styles[0]",
+                                         "t":  "String",
+                                         "v":  "RequestedTheme=2"
+                                     },
+                                     {
+                                         "n":  "controlStyles[11].target",
+                                         "t":  "String",
+                                         "v":  "MenuFlyoutPresenter"
+                                     },
+                                     {
+                                         "n":  "controlStyles[12].styles[0]",
+                                         "t":  "String",
+                                         "v":  "Background:=\u003cWindhawkBlur BlurAmount=\"18\" TintColor=\"#BF202020\" /\u003e"
+                                     },
+                                     {
+                                         "n":  "controlStyles[12].styles[1]",
+                                         "t":  "String",
+                                         "v":  "BorderBrush:=\u003cLinearGradientBrush StartPoint=\"0,0\" EndPoint=\"0,1\"\u003e\u003cGradientStop Color=\"#59FFFFFF\" Offset=\"0\" /\u003e\u003cGradientStop Color=\"#1FFFFFFF\" Offset=\"0.5\" /\u003e\u003cGradientStop Color=\"#38FFFFFF\" Offset=\"1\" /\u003e\u003c/LinearGradientBrush\u003e"
+                                     },
+                                     {
+                                         "n":  "controlStyles[12].styles[2]",
+                                         "t":  "String",
+                                         "v":  "BorderThickness=1"
+                                     },
+                                     {
+                                         "n":  "controlStyles[12].target",
+                                         "t":  "String",
+                                         "v":  "MenuFlyoutPresenter \u003e Border"
+                                     },
+                                     {
+                                         "n":  "controlStyles[13].styles[0]",
+                                         "t":  "String",
+                                         "v":  "Background:=\u003cWindhawkBlur BlurAmount=\"18\" TintColor=\"#99262626\" /\u003e"
+                                     },
+                                     {
+                                         "n":  "controlStyles[13].styles[1]",
+                                         "t":  "String",
+                                         "v":  "BorderBrush:=\u003cLinearGradientBrush StartPoint=\"0,0\" EndPoint=\"0,1\"\u003e\u003cGradientStop Color=\"#59FFFFFF\" Offset=\"0\" /\u003e\u003cGradientStop Color=\"#1FFFFFFF\" Offset=\"0.5\" /\u003e\u003cGradientStop Color=\"#38FFFFFF\" Offset=\"1\" /\u003e\u003c/LinearGradientBrush\u003e"
+                                     },
+                                     {
+                                         "n":  "controlStyles[13].styles[2]",
+                                         "t":  "String",
+                                         "v":  "BorderThickness=1"
+                                     },
+                                     {
+                                         "n":  "controlStyles[13].styles[3]",
+                                         "t":  "String",
+                                         "v":  "RequestedTheme=2"
+                                     },
+                                     {
+                                         "n":  "controlStyles[13].target",
+                                         "t":  "String",
+                                         "v":  "Border#OverflowFlyoutBackgroundBorder"
+                                     },
+                                     {
+                                         "n":  "controlStyles[14].styles[0]",
+                                         "t":  "String",
+                                         "v":  "Background:=\u003cWindhawkBlur BlurAmount=\"18\" TintColor=\"#BF202020\" /\u003e"
+                                     },
+                                     {
+                                         "n":  "controlStyles[14].styles[1]",
+                                         "t":  "String",
+                                         "v":  "BorderBrush:=\u003cLinearGradientBrush StartPoint=\"0,0\" EndPoint=\"0,1\"\u003e\u003cGradientStop Color=\"#59FFFFFF\" Offset=\"0\" /\u003e\u003cGradientStop Color=\"#1FFFFFFF\" Offset=\"0.5\" /\u003e\u003cGradientStop Color=\"#38FFFFFF\" Offset=\"1\" /\u003e\u003c/LinearGradientBrush\u003e"
+                                     },
+                                     {
+                                         "n":  "controlStyles[14].styles[2]",
+                                         "t":  "String",
+                                         "v":  "BorderThickness=1"
+                                     },
+                                     {
+                                         "n":  "controlStyles[14].styles[3]",
+                                         "t":  "String",
+                                         "v":  "RequestedTheme=2"
+                                     },
+                                     {
+                                         "n":  "controlStyles[14].target",
+                                         "t":  "String",
+                                         "v":  "Windows.UI.Xaml.Controls.ToolTip \u003e Windows.UI.Xaml.Controls.ContentPresenter#LayoutRoot"
+                                     },
+                                     {
+                                         "n":  "controlStyles[15].styles[0]",
+                                         "t":  "String",
+                                         "v":  "Fill:=\u003cWindhawkBlur BlurAmount=\"18\" TintColor=\"#99262626\" /\u003e"
+                                     },
+                                     {
+                                         "n":  "controlStyles[15].styles[1]",
+                                         "t":  "String",
+                                         "v":  "Stroke:=\u003cLinearGradientBrush StartPoint=\"0,0\" EndPoint=\"0,1\"\u003e\u003cGradientStop Color=\"#59FFFFFF\" Offset=\"0\" /\u003e\u003cGradientStop Color=\"#1FFFFFFF\" Offset=\"0.5\" /\u003e\u003cGradientStop Color=\"#38FFFFFF\" Offset=\"1\" /\u003e\u003c/LinearGradientBrush\u003e"
+                                     },
+                                     {
+                                         "n":  "controlStyles[15].target",
+                                         "t":  "String",
+                                         "v":  "Taskbar.TaskbarBackground#HoverFlyoutBackgroundControl \u003e Grid \u003e Rectangle#BackgroundFill"
+                                     },
+                                     {
+                                         "n":  "controlStyles[16].styles[0]",
+                                         "t":  "String",
+                                         "v":  "RequestedTheme=2"
+                                     },
+                                     {
+                                         "n":  "controlStyles[16].target",
+                                         "t":  "String",
+                                         "v":  "ContentPresenter#HoverFlyoutContent"
+                                     },
+                                     {
+                                         "n":  "controlStyles[17].styles[0]",
+                                         "t":  "String",
+                                         "v":  "Background@PointerOver:=\u003cSolidColorBrush Color=\"#4DFFFFFF\" /\u003e"
+                                     },
+                                     {
+                                         "n":  "controlStyles[17].styles[1]",
+                                         "t":  "String",
+                                         "v":  "Background@Pressed:=\u003cSolidColorBrush Color=\"#33FFFFFF\" /\u003e"
+                                     },
+                                     {
+                                         "n":  "controlStyles[17].styles[2]",
+                                         "t":  "String",
+                                         "v":  "BorderThickness=0"
+                                     },
+                                     {
+                                         "n":  "controlStyles[17].styles[3]",
+                                         "t":  "String",
+                                         "v":  "CornerRadius=12"
+                                     },
+                                     {
+                                         "n":  "controlStyles[17].styles[4]",
+                                         "t":  "String",
+                                         "v":  "Margin=4,9,4,9"
+                                     },
+                                     {
+                                         "n":  "controlStyles[17].target",
+                                         "t":  "String",
+                                         "v":  "Grid#ContainerGrid@ \u003e Border#BackgroundBorder"
+                                     },
+                                     {
+                                         "n":  "controlStyles[18].styles[0]",
+                                         "t":  "String",
+                                         "v":  "Background@PointerOver:=\u003cSolidColorBrush Color=\"#4DFFFFFF\" /\u003e"
+                                     },
+                                     {
+                                         "n":  "controlStyles[18].styles[1]",
+                                         "t":  "String",
+                                         "v":  "Background@Pressed:=\u003cSolidColorBrush Color=\"#33FFFFFF\" /\u003e"
+                                     },
+                                     {
+                                         "n":  "controlStyles[18].styles[2]",
+                                         "t":  "String",
+                                         "v":  "BorderThickness=0"
+                                     },
+                                     {
+                                         "n":  "controlStyles[18].styles[3]",
+                                         "t":  "String",
+                                         "v":  "CornerRadius=12"
+                                     },
+                                     {
+                                         "n":  "controlStyles[18].styles[4]",
+                                         "t":  "String",
+                                         "v":  "Margin=-5,8,-5,8"
+                                     },
+                                     {
+                                         "n":  "controlStyles[18].target",
+                                         "t":  "String",
+                                         "v":  "SystemTray.OmniButton#NotificationCenterButton \u003e Grid@CommonStates \u003e Border#BackgroundBorder"
+                                     },
+                                     {
+                                         "n":  "controlStyles[19].styles[0]",
+                                         "t":  "String",
+                                         "v":  "Background@PointerOver:=\u003cSolidColorBrush Color=\"#4DFFFFFF\" /\u003e"
+                                     },
+                                     {
+                                         "n":  "controlStyles[19].styles[1]",
+                                         "t":  "String",
+                                         "v":  "Background@Pressed:=\u003cSolidColorBrush Color=\"#33FFFFFF\" /\u003e"
+                                     },
+                                     {
+                                         "n":  "controlStyles[19].styles[2]",
+                                         "t":  "String",
+                                         "v":  "BorderThickness=0"
+                                     },
+                                     {
+                                         "n":  "controlStyles[19].styles[3]",
+                                         "t":  "String",
+                                         "v":  "CornerRadius=12"
+                                     },
+                                     {
+                                         "n":  "controlStyles[19].styles[4]",
+                                         "t":  "String",
+                                         "v":  "Margin=4,9,4,9"
+                                     },
+                                     {
+                                         "n":  "controlStyles[19].target",
+                                         "t":  "String",
+                                         "v":  "SystemTray.OmniButton#ControlCenterButton \u003e Grid@CommonStates \u003e Border#BackgroundBorder"
+                                     },
+                                     {
+                                         "n":  "controlStyles[2].styles[0]",
+                                         "t":  "String",
+                                         "v":  "Margin=0"
+                                     },
+                                     {
+                                         "n":  "controlStyles[2].styles[1]",
+                                         "t":  "String",
+                                         "v":  "Width=140"
+                                     },
+                                     {
+                                         "n":  "controlStyles[2].styles[2]",
+                                         "t":  "String",
+                                         "v":  "MaxWidth=140"
+                                     },
+                                     {
+                                         "n":  "controlStyles[2].styles[3]",
+                                         "t":  "String",
+                                         "v":  "HorizontalAlignment=Center"
+                                     },
+                                     {
+                                         "n":  "controlStyles[2].styles[4]",
+                                         "t":  "String",
+                                         "v":  "Background:=\u003cWindhawkBlur BlurAmount=\"18\" TintColor=\"#99262626\" /\u003e"
+                                     },
+                                     {
+                                         "n":  "controlStyles[2].styles[5]",
+                                         "t":  "String",
+                                         "v":  "BorderBrush:=\u003cLinearGradientBrush StartPoint=\"0,0\" EndPoint=\"0,1\"\u003e\u003cGradientStop Color=\"#59FFFFFF\" Offset=\"0\" /\u003e\u003cGradientStop Color=\"#1FFFFFFF\" Offset=\"0.5\" /\u003e\u003cGradientStop Color=\"#38FFFFFF\" Offset=\"1\" /\u003e\u003c/LinearGradientBrush\u003e"
+                                     },
+                                     {
+                                         "n":  "controlStyles[2].styles[6]",
+                                         "t":  "String",
+                                         "v":  "BorderThickness=1"
+                                     },
+                                     {
+                                         "n":  "controlStyles[2].styles[7]",
+                                         "t":  "String",
+                                         "v":  "CornerRadius=24"
+                                     },
+                                     {
+                                         "n":  "controlStyles[2].target",
+                                         "t":  "String",
+                                         "v":  "Taskbar.AugmentedEntryPointButton#AugmentedEntryPointButton \u003e Taskbar.TaskListButtonPanel#ExperienceToggleButtonRootPanel"
+                                     },
+                                     {
+                                         "n":  "controlStyles[20].styles[0]",
+                                         "t":  "String",
+                                         "v":  "Background@InactivePointerOver:=\u003cSolidColorBrush Color=\"#4DFFFFFF\" /\u003e"
+                                     },
+                                     {
+                                         "n":  "controlStyles[20].styles[1]",
+                                         "t":  "String",
+                                         "v":  "Background@ActivePointerOver:=\u003cSolidColorBrush Color=\"#4DFFFFFF\" /\u003e"
+                                     },
+                                     {
+                                         "n":  "controlStyles[20].styles[2]",
+                                         "t":  "String",
+                                         "v":  "Background@InactivePressed:=\u003cSolidColorBrush Color=\"#33FFFFFF\" /\u003e"
+                                     },
+                                     {
+                                         "n":  "controlStyles[20].styles[3]",
+                                         "t":  "String",
+                                         "v":  "Background@ActivePressed:=\u003cSolidColorBrush Color=\"#33FFFFFF\" /\u003e"
+                                     },
+                                     {
+                                         "n":  "controlStyles[20].styles[4]",
+                                         "t":  "String",
+                                         "v":  "BorderThickness=0"
+                                     },
+                                     {
+                                         "n":  "controlStyles[20].styles[5]",
+                                         "t":  "String",
+                                         "v":  "CornerRadius=12"
+                                     },
+                                     {
+                                         "n":  "controlStyles[20].target",
+                                         "t":  "String",
+                                         "v":  "Grid#IconPanel@CommonStates \u003e Border#BackgroundElement, Taskbar.TaskListButtonPanel@CommonStates \u003e Border#BackgroundElement, Taskbar.TaskListLabeledButtonPanel@CommonStates \u003e Border#BackgroundElement"
+                                     },
+                                     {
+                                         "n":  "controlStyles[21].styles[0]",
+                                         "t":  "String",
+                                         "v":  "Background@InactiveNormal=Transparent"
+                                     },
+                                     {
+                                         "n":  "controlStyles[21].styles[1]",
+                                         "t":  "String",
+                                         "v":  "Background@InactivePointerOver:=\u003cSolidColorBrush Color=\"#4DFFFFFF\" /\u003e"
+                                     },
+                                     {
+                                         "n":  "controlStyles[21].styles[2]",
+                                         "t":  "String",
+                                         "v":  "Background@ActivePointerOver:=\u003cSolidColorBrush Color=\"#4DFFFFFF\" /\u003e"
+                                     },
+                                     {
+                                         "n":  "controlStyles[21].styles[3]",
+                                         "t":  "String",
+                                         "v":  "Background@InactivePressed:=\u003cSolidColorBrush Color=\"#33FFFFFF\" /\u003e"
+                                     },
+                                     {
+                                         "n":  "controlStyles[21].styles[4]",
+                                         "t":  "String",
+                                         "v":  "Background@ActivePressed:=\u003cSolidColorBrush Color=\"#33FFFFFF\" /\u003e"
+                                     },
+                                     {
+                                         "n":  "controlStyles[21].styles[5]",
+                                         "t":  "String",
+                                         "v":  "BorderThickness=0"
+                                     },
+                                     {
+                                         "n":  "controlStyles[21].styles[6]",
+                                         "t":  "String",
+                                         "v":  "CornerRadius=24"
+                                     },
+                                     {
+                                         "n":  "controlStyles[21].target",
+                                         "t":  "String",
+                                         "v":  "Taskbar.AugmentedEntryPointButton#AugmentedEntryPointButton \u003e Taskbar.TaskListButtonPanel#ExperienceToggleButtonRootPanel@CommonStates \u003e Border#BackgroundElement"
+                                     },
+                                     {
+                                         "n":  "controlStyles[22].styles[0]",
+                                         "t":  "String",
+                                         "v":  "RenderTransformOrigin=0.5,0.5"
+                                     },
+                                     {
+                                         "n":  "controlStyles[22].styles[1]",
+                                         "t":  "String",
+                                         "v":  "RenderTransform:=\u003cScaleTransform ScaleX=\"1\" ScaleY=\"1\" /\u003e"
+                                     },
+                                     {
+                                         "n":  "controlStyles[22].styles[2]",
+                                         "t":  "String",
+                                         "v":  "RenderTransform@Normal:=\u003cScaleTransform ScaleX=\"1\" ScaleY=\"1\" /\u003e"
+                                     },
+                                     {
+                                         "n":  "controlStyles[22].styles[3]",
+                                         "t":  "String",
+                                         "v":  "RenderTransform@PointerOver:=\u003cScaleTransform ScaleX=\"1\" ScaleY=\"1\" /\u003e"
+                                     },
+                                     {
+                                         "n":  "controlStyles[22].styles[4]",
+                                         "t":  "String",
+                                         "v":  "RenderTransform@Pressed:=\u003cScaleTransform ScaleX=\"1\" ScaleY=\"1\" /\u003e"
+                                     },
+                                     {
+                                         "n":  "controlStyles[22].styles[5]",
+                                         "t":  "String",
+                                         "v":  "RenderTransform@CheckedNormal:=\u003cScaleTransform ScaleX=\"1\" ScaleY=\"1\" /\u003e"
+                                     },
+                                     {
+                                         "n":  "controlStyles[22].styles[6]",
+                                         "t":  "String",
+                                         "v":  "RenderTransform@CheckedPointerOver:=\u003cScaleTransform ScaleX=\"1\" ScaleY=\"1\" /\u003e"
+                                     },
+                                     {
+                                         "n":  "controlStyles[22].styles[7]",
+                                         "t":  "String",
+                                         "v":  "RenderTransform@CheckedPressed:=\u003cScaleTransform ScaleX=\"1\" ScaleY=\"1\" /\u003e"
+                                     },
+                                     {
+                                         "n":  "controlStyles[22].target",
+                                         "t":  "String",
+                                         "v":  "SystemTray.NotifyIconView \u003e Grid@CommonStates"
+                                     },
+                                     {
+                                         "n":  "controlStyles[23].styles[0]",
+                                         "t":  "String",
+                                         "v":  "RenderTransformOrigin=0.5,0.5"
+                                     },
+                                     {
+                                         "n":  "controlStyles[23].styles[1]",
+                                         "t":  "String",
+                                         "v":  "RenderTransform:=\u003cScaleTransform ScaleX=\"1\" ScaleY=\"1\" /\u003e"
+                                     },
+                                     {
+                                         "n":  "controlStyles[23].styles[2]",
+                                         "t":  "String",
+                                         "v":  "RenderTransform@Normal:=\u003cScaleTransform ScaleX=\"1\" ScaleY=\"1\" /\u003e"
+                                     },
+                                     {
+                                         "n":  "controlStyles[23].styles[3]",
+                                         "t":  "String",
+                                         "v":  "RenderTransform@PointerOver:=\u003cScaleTransform ScaleX=\"1\" ScaleY=\"1\" /\u003e"
+                                     },
+                                     {
+                                         "n":  "controlStyles[23].styles[4]",
+                                         "t":  "String",
+                                         "v":  "RenderTransform@Pressed:=\u003cScaleTransform ScaleX=\"1\" ScaleY=\"1\" /\u003e"
+                                     },
+                                     {
+                                         "n":  "controlStyles[23].styles[5]",
+                                         "t":  "String",
+                                         "v":  "RenderTransform@CheckedNormal:=\u003cScaleTransform ScaleX=\"1\" ScaleY=\"1\" /\u003e"
+                                     },
+                                     {
+                                         "n":  "controlStyles[23].styles[6]",
+                                         "t":  "String",
+                                         "v":  "RenderTransform@CheckedPointerOver:=\u003cScaleTransform ScaleX=\"1\" ScaleY=\"1\" /\u003e"
+                                     },
+                                     {
+                                         "n":  "controlStyles[23].styles[7]",
+                                         "t":  "String",
+                                         "v":  "RenderTransform@CheckedPressed:=\u003cScaleTransform ScaleX=\"1\" ScaleY=\"1\" /\u003e"
+                                     },
+                                     {
+                                         "n":  "controlStyles[23].target",
+                                         "t":  "String",
+                                         "v":  "SystemTray.OmniButton#ControlCenterButton \u003e Grid@CommonStates"
+                                     },
+                                     {
+                                         "n":  "controlStyles[24].styles[0]",
+                                         "t":  "String",
+                                         "v":  "RenderTransformOrigin=0.5,0.5"
+                                     },
+                                     {
+                                         "n":  "controlStyles[24].styles[1]",
+                                         "t":  "String",
+                                         "v":  "RenderTransform:=\u003cScaleTransform ScaleX=\"1\" ScaleY=\"1\" /\u003e"
+                                     },
+                                     {
+                                         "n":  "controlStyles[24].styles[2]",
+                                         "t":  "String",
+                                         "v":  "RenderTransform@Normal:=\u003cScaleTransform ScaleX=\"1\" ScaleY=\"1\" /\u003e"
+                                     },
+                                     {
+                                         "n":  "controlStyles[24].styles[3]",
+                                         "t":  "String",
+                                         "v":  "RenderTransform@PointerOver:=\u003cScaleTransform ScaleX=\"1\" ScaleY=\"1\" /\u003e"
+                                     },
+                                     {
+                                         "n":  "controlStyles[24].styles[4]",
+                                         "t":  "String",
+                                         "v":  "RenderTransform@Pressed:=\u003cScaleTransform ScaleX=\"1\" ScaleY=\"1\" /\u003e"
+                                     },
+                                     {
+                                         "n":  "controlStyles[24].styles[5]",
+                                         "t":  "String",
+                                         "v":  "RenderTransform@CheckedNormal:=\u003cScaleTransform ScaleX=\"1\" ScaleY=\"1\" /\u003e"
+                                     },
+                                     {
+                                         "n":  "controlStyles[24].styles[6]",
+                                         "t":  "String",
+                                         "v":  "RenderTransform@CheckedPointerOver:=\u003cScaleTransform ScaleX=\"1\" ScaleY=\"1\" /\u003e"
+                                     },
+                                     {
+                                         "n":  "controlStyles[24].styles[7]",
+                                         "t":  "String",
+                                         "v":  "RenderTransform@CheckedPressed:=\u003cScaleTransform ScaleX=\"1\" ScaleY=\"1\" /\u003e"
+                                     },
+                                     {
+                                         "n":  "controlStyles[24].target",
+                                         "t":  "String",
+                                         "v":  "SystemTray.OmniButton#NotificationCenterButton \u003e Grid@CommonStates"
+                                     },
+                                     {
+                                         "n":  "controlStyles[25].styles[0]",
+                                         "t":  "String",
+                                         "v":  "RenderTransformOrigin=0.5,0.5"
+                                     },
+                                     {
+                                         "n":  "controlStyles[25].styles[1]",
+                                         "t":  "String",
+                                         "v":  "RenderTransform:=\u003cScaleTransform ScaleX=\"1\" ScaleY=\"1\" /\u003e"
+                                     },
+                                     {
+                                         "n":  "controlStyles[25].styles[2]",
+                                         "t":  "String",
+                                         "v":  "RenderTransform@Normal:=\u003cScaleTransform ScaleX=\"1\" ScaleY=\"1\" /\u003e"
+                                     },
+                                     {
+                                         "n":  "controlStyles[25].styles[3]",
+                                         "t":  "String",
+                                         "v":  "RenderTransform@PointerOver:=\u003cScaleTransform ScaleX=\"1\" ScaleY=\"1\" /\u003e"
+                                     },
+                                     {
+                                         "n":  "controlStyles[25].styles[4]",
+                                         "t":  "String",
+                                         "v":  "RenderTransform@Pressed:=\u003cScaleTransform ScaleX=\"1\" ScaleY=\"1\" /\u003e"
+                                     },
+                                     {
+                                         "n":  "controlStyles[25].styles[5]",
+                                         "t":  "String",
+                                         "v":  "RenderTransform@CheckedNormal:=\u003cScaleTransform ScaleX=\"1\" ScaleY=\"1\" /\u003e"
+                                     },
+                                     {
+                                         "n":  "controlStyles[25].styles[6]",
+                                         "t":  "String",
+                                         "v":  "RenderTransform@CheckedPointerOver:=\u003cScaleTransform ScaleX=\"1\" ScaleY=\"1\" /\u003e"
+                                     },
+                                     {
+                                         "n":  "controlStyles[25].styles[7]",
+                                         "t":  "String",
+                                         "v":  "RenderTransform@CheckedPressed:=\u003cScaleTransform ScaleX=\"1\" ScaleY=\"1\" /\u003e"
+                                     },
+                                     {
+                                         "n":  "controlStyles[25].target",
+                                         "t":  "String",
+                                         "v":  "SystemTray.ChevronIconView \u003e Grid#ContainerGrid@"
+                                     },
+                                     {
+                                         "n":  "controlStyles[26].styles[0]",
+                                         "t":  "String",
+                                         "v":  "Text:=\u0026#xE70E;"
+                                     },
+                                     {
+                                         "n":  "controlStyles[26].target",
+                                         "t":  "String",
+                                         "v":  "SystemTray.ChevronIconView \u003e * \u003e TextBlock#InnerTextBlock[Text=], SystemTray.ChevronIconView \u003e * \u003e TextBlock#InnerTextBlock[Text=]"
+                                     },
+                                     {
+                                         "n":  "controlStyles[27].styles[0]",
+                                         "t":  "String",
+                                         "v":  "MinWidth=32"
+                                     },
+                                     {
+                                         "n":  "controlStyles[27].styles[1]",
+                                         "t":  "String",
+                                         "v":  "Margin=0,0,6,0"
+                                     },
+                                     {
+                                         "n":  "controlStyles[27].target",
+                                         "t":  "String",
+                                         "v":  "SystemTray.ChevronIconView"
+                                     },
+                                     {
+                                         "n":  "controlStyles[28].styles[0]",
+                                         "t":  "String",
+                                         "v":  "Visibility=Collapsed"
+                                     },
+                                     {
+                                         "n":  "controlStyles[28].target",
+                                         "t":  "String",
+                                         "v":  "Border#MultiWindowElement"
+                                     },
+                                     {
+                                         "n":  "controlStyles[3].styles[0]",
+                                         "t":  "String",
+                                         "v":  "Margin=0"
+                                     },
+                                     {
+                                         "n":  "controlStyles[3].styles[1]",
+                                         "t":  "String",
+                                         "v":  "Background=Transparent"
+                                     },
+                                     {
+                                         "n":  "controlStyles[3].styles[2]",
+                                         "t":  "String",
+                                         "v":  "BorderThickness=0"
+                                     },
+                                     {
+                                         "n":  "controlStyles[3].styles[3]",
+                                         "t":  "String",
+                                         "v":  "CornerRadius=24"
+                                     },
+                                     {
+                                         "n":  "controlStyles[3].target",
+                                         "t":  "String",
+                                         "v":  "Taskbar.AugmentedEntryPointButton#AugmentedEntryPointButton \u003e Taskbar.TaskListButtonPanel#ExperienceToggleButtonRootPanel \u003e Border#BackgroundElement, Taskbar.AugmentedEntryPointButton#AugmentedEntryPointButton \u003e Taskbar.TaskListButtonPanel#ExperienceToggleButtonRootPanel \u003e Grid \u003e Border#BackgroundElement"
+                                     },
+                                     {
+                                         "n":  "controlStyles[4].styles[0]",
+                                         "t":  "String",
+                                         "v":  "Margin=0"
+                                     },
+                                     {
+                                         "n":  "controlStyles[4].styles[1]",
+                                         "t":  "String",
+                                         "v":  "HorizontalAlignment=Center"
+                                     },
+                                     {
+                                         "n":  "controlStyles[4].styles[2]",
+                                         "t":  "String",
+                                         "v":  "RenderTransform:=\u003cTranslateTransform X=\"22\" /\u003e"
+                                     },
+                                     {
+                                         "n":  "controlStyles[4].target",
+                                         "t":  "String",
+                                         "v":  "Windows.UI.Xaml.Controls.Grid#AugmentedEntryPointContentGrid"
+                                     },
+                                     {
+                                         "n":  "controlStyles[5].styles[0]",
+                                         "t":  "String",
+                                         "v":  "Foreground=#FFFFFFFF"
+                                     },
+                                     {
+                                         "n":  "controlStyles[5].target",
+                                         "t":  "String",
+                                         "v":  "AdaptiveCards.Rendering.Uwp.WholeItemsPanel \u003e TextBlock"
+                                     },
+                                     {
+                                         "n":  "controlStyles[6].styles[0]",
+                                         "t":  "String",
+                                         "v":  "RequestedTheme=2"
+                                     },
+                                     {
+                                         "n":  "controlStyles[6].styles[1]",
+                                         "t":  "String",
+                                         "v":  "RenderTransform:=\u003cTranslateTransform X=\"{{containerGridWidth-12-trayWidth-$DockOffset-41-DockRepeaterWidth+TrayInFrameWidth+(4)}}\" /\u003e"
+                                     },
+                                     {
+                                         "n":  "controlStyles[6].target",
+                                         "t":  "String",
+                                         "v":  "SystemTray.SystemTrayFrame"
+                                     },
+                                     {
+                                         "n":  "controlStyles[7].styles[0]",
+                                         "t":  "String",
+                                         "v":  "Background:=\u003cWindhawkBlur BlurAmount=\"18\" TintColor=\"#99262626\" /\u003e"
+                                     },
+                                     {
+                                         "n":  "controlStyles[7].styles[1]",
+                                         "t":  "String",
+                                         "v":  "BorderBrush:=\u003cLinearGradientBrush StartPoint=\"0,0\" EndPoint=\"0,1\"\u003e\u003cGradientStop Color=\"#59FFFFFF\" Offset=\"0\" /\u003e\u003cGradientStop Color=\"#1FFFFFFF\" Offset=\"0.5\" /\u003e\u003cGradientStop Color=\"#38FFFFFF\" Offset=\"1\" /\u003e\u003c/LinearGradientBrush\u003e"
+                                     },
+                                     {
+                                         "n":  "controlStyles[7].styles[2]",
+                                         "t":  "String",
+                                         "v":  "BorderThickness=1"
+                                     },
+                                     {
+                                         "n":  "controlStyles[7].styles[3]",
+                                         "t":  "String",
+                                         "v":  "Padding=16,0,14,0"
+                                     },
+                                     {
+                                         "n":  "controlStyles[7].target",
+                                         "t":  "String",
+                                         "v":  "StackPanel#SystemTrayFrameGrid, Grid#SystemTrayFrameGrid"
+                                     },
+                                     {
+                                         "n":  "controlStyles[8].styles[0]",
+                                         "t":  "String",
+                                         "v":  "HorizontalAlignment=Left"
+                                     },
+                                     {
+                                         "n":  "controlStyles[8].styles[1]",
+                                         "t":  "String",
+                                         "v":  "Width={{DockRepeaterWidth-TrayInFrameWidth-91+24}}"
+                                     },
+                                     {
+                                         "n":  "controlStyles[8].styles[2]",
+                                         "t":  "String",
+                                         "v":  "Margin={{$DockOffset+29}},0,0,0"
+                                     },
+                                     {
+                                         "n":  "controlStyles[8].target",
+                                         "t":  "String",
+                                         "v":  "Taskbar.TaskbarFrame \u003e Grid#RootGrid \u003e Taskbar.TaskbarBackground"
+                                     },
+                                     {
+                                         "n":  "controlStyles[9].styles[0]",
+                                         "t":  "String",
+                                         "v":  "Fill:=\u003cWindhawkBlur BlurAmount=\"18\" TintColor=\"#99262626\" /\u003e"
+                                     },
+                                     {
+                                         "n":  "controlStyles[9].styles[1]",
+                                         "t":  "String",
+                                         "v":  "Stroke:=\u003cLinearGradientBrush StartPoint=\"0,0\" EndPoint=\"0,1\"\u003e\u003cGradientStop Color=\"#59FFFFFF\" Offset=\"0\" /\u003e\u003cGradientStop Color=\"#1FFFFFFF\" Offset=\"0.5\" /\u003e\u003cGradientStop Color=\"#38FFFFFF\" Offset=\"1\" /\u003e\u003c/LinearGradientBrush\u003e"
+                                     },
+                                     {
+                                         "n":  "controlStyles[9].styles[2]",
+                                         "t":  "String",
+                                         "v":  "StrokeThickness=1"
+                                     },
+                                     {
+                                         "n":  "controlStyles[9].target",
+                                         "t":  "String",
+                                         "v":  "Taskbar.TaskbarFrame \u003e Grid#RootGrid \u003e Taskbar.TaskbarBackground \u003e Grid \u003e Rectangle#BackgroundFill"
+                                     },
+                                     {
+                                         "n":  "styleConstants[0]",
+                                         "t":  "String",
+                                         "v":  ""
+                                     },
+                                     {
+                                         "n":  "theme",
+                                         "t":  "String",
+                                         "v":  "LiquidGlass2"
+                                     },
+                                     {
+                                         "n":  "themeResourceVariables[0]",
+                                         "t":  "String",
+                                         "v":  ""
+                                     },
+                                     {
+                                         "n":  "xamlDiagnosticsHandling",
+                                         "t":  "String",
+                                         "v":  "alert"
+                                     }
+                                 ]
+                 },
+                 {
+                     "id":  "windows-11-start-menu-styler",
+                     "version":  "1.8",
+                     "sha256":  "23CC778D1A99802F0D1A1838176704A2EF9FD4DFBE9821E74AB25F8FA86EB0D5",
+                     "ajustes":  [
+                                     {
+                                         "n":  "controlStyles[0].styles[0]",
+                                         "t":  "String",
+                                         "v":  "RequestedTheme=2"
+                                     },
+                                     {
+                                         "n":  "controlStyles[0].target",
+                                         "t":  "String",
+                                         "v":  "Frame#StartFrame, Grid#FrameRoot, Grid#MainMenu, Grid#MainContent, Windows.UI.Xaml.Controls.Grid#PageRoot, Grid#CompanionRoot"
+                                     },
+                                     {
+                                         "n":  "controlStyles[1].styles[0]",
+                                         "t":  "String",
+                                         "v":  "Background:=\u003cWindhawkBlur BlurAmount=\"18\" TintColor=\"#59383838\" /\u003e"
+                                     },
+                                     {
+                                         "n":  "controlStyles[1].styles[1]",
+                                         "t":  "String",
+                                         "v":  "BorderBrush:=\u003cLinearGradientBrush StartPoint=\"0,0\" EndPoint=\"1,1\"\u003e\u003cGradientStop Color=\"#F2FFFFFF\" Offset=\"0\" /\u003e\u003cGradientStop Color=\"#80CFE6FF\" Offset=\"0.25\" /\u003e\u003cGradientStop Color=\"#40A9CCF2\" Offset=\"0.55\" /\u003e\u003cGradientStop Color=\"#80CFE6FF\" Offset=\"0.8\" /\u003e\u003cGradientStop Color=\"#CCFFFFFF\" Offset=\"1\" /\u003e\u003c/LinearGradientBrush\u003e"
+                                     },
+                                     {
+                                         "n":  "controlStyles[1].styles[2]",
+                                         "t":  "String",
+                                         "v":  "BorderThickness=1.5"
+                                     },
+                                     {
+                                         "n":  "controlStyles[1].styles[3]",
+                                         "t":  "String",
+                                         "v":  "CornerRadius=28"
+                                     },
+                                     {
+                                         "n":  "controlStyles[1].target",
+                                         "t":  "String",
+                                         "v":  "Border#AcrylicBorder"
+                                     },
+                                     {
+                                         "n":  "controlStyles[2].styles[0]",
+                                         "t":  "String",
+                                         "v":  "Background:=\u003cWindhawkBlur BlurAmount=\"18\" TintColor=\"#59383838\" /\u003e"
+                                     },
+                                     {
+                                         "n":  "controlStyles[2].styles[1]",
+                                         "t":  "String",
+                                         "v":  "BorderBrush:=\u003cLinearGradientBrush StartPoint=\"0,0\" EndPoint=\"1,1\"\u003e\u003cGradientStop Color=\"#F2FFFFFF\" Offset=\"0\" /\u003e\u003cGradientStop Color=\"#80CFE6FF\" Offset=\"0.25\" /\u003e\u003cGradientStop Color=\"#40A9CCF2\" Offset=\"0.55\" /\u003e\u003cGradientStop Color=\"#80CFE6FF\" Offset=\"0.8\" /\u003e\u003cGradientStop Color=\"#CCFFFFFF\" Offset=\"1\" /\u003e\u003c/LinearGradientBrush\u003e"
+                                     },
+                                     {
+                                         "n":  "controlStyles[2].styles[2]",
+                                         "t":  "String",
+                                         "v":  "BorderThickness=1.5"
+                                     },
+                                     {
+                                         "n":  "controlStyles[2].styles[3]",
+                                         "t":  "String",
+                                         "v":  "CornerRadius=28"
+                                     },
+                                     {
+                                         "n":  "controlStyles[2].target",
+                                         "t":  "String",
+                                         "v":  "StartMenu.StartMenuCompanion#RightCompanion \u003e Grid#CompanionRoot \u003e Border#AcrylicBorder"
+                                     },
+                                     {
+                                         "n":  "controlStyles[3].styles[0]",
+                                         "t":  "String",
+                                         "v":  "Background:=\u003cWindhawkBlur BlurAmount=\"18\" TintColor=\"#59383838\" /\u003e"
+                                     },
+                                     {
+                                         "n":  "controlStyles[3].styles[1]",
+                                         "t":  "String",
+                                         "v":  "BorderBrush:=\u003cLinearGradientBrush StartPoint=\"0,0\" EndPoint=\"1,1\"\u003e\u003cGradientStop Color=\"#F2FFFFFF\" Offset=\"0\" /\u003e\u003cGradientStop Color=\"#80CFE6FF\" Offset=\"0.25\" /\u003e\u003cGradientStop Color=\"#40A9CCF2\" Offset=\"0.55\" /\u003e\u003cGradientStop Color=\"#80CFE6FF\" Offset=\"0.8\" /\u003e\u003cGradientStop Color=\"#CCFFFFFF\" Offset=\"1\" /\u003e\u003c/LinearGradientBrush\u003e"
+                                     },
+                                     {
+                                         "n":  "controlStyles[3].styles[2]",
+                                         "t":  "String",
+                                         "v":  "BorderThickness=1.5"
+                                     },
+                                     {
+                                         "n":  "controlStyles[3].styles[3]",
+                                         "t":  "String",
+                                         "v":  "CornerRadius=28"
+                                     },
+                                     {
+                                         "n":  "controlStyles[3].target",
+                                         "t":  "String",
+                                         "v":  "Border#AppBorder, Border#AccentAppBorder"
+                                     },
+                                     {
+                                         "n":  "controlStyles[4].styles[0]",
+                                         "t":  "String",
+                                         "v":  "Visibility=Collapsed"
+                                     },
+                                     {
+                                         "n":  "controlStyles[4].target",
+                                         "t":  "String",
+                                         "v":  "Border#AcrylicOverlay"
+                                     },
+                                     {
+                                         "n":  "controlStyles[5].styles[0]",
+                                         "t":  "String",
+                                         "v":  "Visibility=Collapsed"
+                                     },
+                                     {
+                                         "n":  "controlStyles[5].target",
+                                         "t":  "String",
+                                         "v":  "Border#LayerBorder, Border#AccentLayerBorder"
+                                     },
+                                     {
+                                         "n":  "controlStyles[6].styles[0]",
+                                         "t":  "String",
+                                         "v":  "Background:=\u003cSolidColorBrush Color=\"#26FFFFFF\" /\u003e"
+                                     },
+                                     {
+                                         "n":  "controlStyles[6].styles[1]",
+                                         "t":  "String",
+                                         "v":  "BorderBrush:=\u003cLinearGradientBrush StartPoint=\"0,0\" EndPoint=\"1,1\"\u003e\u003cGradientStop Color=\"#F2FFFFFF\" Offset=\"0\" /\u003e\u003cGradientStop Color=\"#80CFE6FF\" Offset=\"0.25\" /\u003e\u003cGradientStop Color=\"#40A9CCF2\" Offset=\"0.55\" /\u003e\u003cGradientStop Color=\"#80CFE6FF\" Offset=\"0.8\" /\u003e\u003cGradientStop Color=\"#CCFFFFFF\" Offset=\"1\" /\u003e\u003c/LinearGradientBrush\u003e"
+                                     },
+                                     {
+                                         "n":  "controlStyles[6].styles[2]",
+                                         "t":  "String",
+                                         "v":  "BorderThickness=1"
+                                     },
+                                     {
+                                         "n":  "controlStyles[6].styles[3]",
+                                         "t":  "String",
+                                         "v":  "CornerRadius=20"
+                                     },
+                                     {
+                                         "n":  "controlStyles[6].target",
+                                         "t":  "String",
+                                         "v":  "Grid#Root \u003e Border"
+                                     },
+                                     {
+                                         "n":  "controlStyles[7].styles[0]",
+                                         "t":  "String",
+                                         "v":  "Background:=\u003cSolidColorBrush Color=\"#26FFFFFF\" /\u003e"
+                                     },
+                                     {
+                                         "n":  "controlStyles[7].styles[1]",
+                                         "t":  "String",
+                                         "v":  "BorderBrush:=\u003cLinearGradientBrush StartPoint=\"0,0\" EndPoint=\"1,1\"\u003e\u003cGradientStop Color=\"#F2FFFFFF\" Offset=\"0\" /\u003e\u003cGradientStop Color=\"#80CFE6FF\" Offset=\"0.25\" /\u003e\u003cGradientStop Color=\"#40A9CCF2\" Offset=\"0.55\" /\u003e\u003cGradientStop Color=\"#80CFE6FF\" Offset=\"0.8\" /\u003e\u003cGradientStop Color=\"#CCFFFFFF\" Offset=\"1\" /\u003e\u003c/LinearGradientBrush\u003e"
+                                     },
+                                     {
+                                         "n":  "controlStyles[7].styles[2]",
+                                         "t":  "String",
+                                         "v":  "BorderThickness=1"
+                                     },
+                                     {
+                                         "n":  "controlStyles[7].styles[3]",
+                                         "t":  "String",
+                                         "v":  "CornerRadius=20"
+                                     },
+                                     {
+                                         "n":  "controlStyles[7].target",
+                                         "t":  "String",
+                                         "v":  "StartMenu.CategoryControl \u003e Grid#RootGrid \u003e Border"
+                                     },
+                                     {
+                                         "n":  "controlStyles[8].styles[0]",
+                                         "t":  "String",
+                                         "v":  "Background:=\u003cSolidColorBrush Color=\"#26FFFFFF\" /\u003e"
+                                     },
+                                     {
+                                         "n":  "controlStyles[8].styles[1]",
+                                         "t":  "String",
+                                         "v":  "BorderBrush:=\u003cLinearGradientBrush StartPoint=\"0,0\" EndPoint=\"1,1\"\u003e\u003cGradientStop Color=\"#F2FFFFFF\" Offset=\"0\" /\u003e\u003cGradientStop Color=\"#80CFE6FF\" Offset=\"0.25\" /\u003e\u003cGradientStop Color=\"#40A9CCF2\" Offset=\"0.55\" /\u003e\u003cGradientStop Color=\"#80CFE6FF\" Offset=\"0.8\" /\u003e\u003cGradientStop Color=\"#CCFFFFFF\" Offset=\"1\" /\u003e\u003c/LinearGradientBrush\u003e"
+                                     },
+                                     {
+                                         "n":  "controlStyles[8].styles[2]",
+                                         "t":  "String",
+                                         "v":  "BorderThickness=1"
+                                     },
+                                     {
+                                         "n":  "controlStyles[8].styles[3]",
+                                         "t":  "String",
+                                         "v":  "CornerRadius=20"
+                                     },
+                                     {
+                                         "n":  "controlStyles[8].target",
+                                         "t":  "String",
+                                         "v":  "StartMenu.SearchBoxToggleButton#SearchBoxToggleButton \u003e Grid@CommonStates \u003e Border#BorderElement"
+                                     },
+                                     {
+                                         "n":  "disableNewStartMenuLayout",
+                                         "t":  "String",
+                                         "v":  ""
+                                     },
+                                     {
+                                         "n":  "theme",
+                                         "t":  "String",
+                                         "v":  ""
+                                     },
+                                     {
+                                         "n":  "webContentCustomJs",
+                                         "t":  "String",
+                                         "v":  ""
+                                     }
+                                 ]
+                 },
+                 {
+                     "id":  "windows-11-notification-center-styler",
+                     "version":  "1.8",
+                     "sha256":  "BDE7D763E1D2E2F0BE98C6CA6D85D65796975D6005405C5BDB388F565075D1AC",
+                     "ajustes":  [
+                                     {
+                                         "n":  "controlStyles[0].styles[0]",
+                                         "t":  "String",
+                                         "v":  "RequestedTheme=2"
+                                     },
+                                     {
+                                         "n":  "controlStyles[0].target",
+                                         "t":  "String",
+                                         "v":  "Grid"
+                                     },
+                                     {
+                                         "n":  "styleConstants[0]",
+                                         "t":  "String",
+                                         "v":  "Background=\u003cWindhawkBlur BlurAmount=\"18\" TintColor=\"#59383838\" /\u003e"
+                                     },
+                                     {
+                                         "n":  "styleConstants[1]",
+                                         "t":  "String",
+                                         "v":  "ElementBackground=\u003cSolidColorBrush Color=\"#26FFFFFF\" /\u003e"
+                                     },
+                                     {
+                                         "n":  "styleConstants[2]",
+                                         "t":  "String",
+                                         "v":  "ElementBackground2=\u003cSolidColorBrush Color=\"#26FFFFFF\" /\u003e"
+                                     },
+                                     {
+                                         "n":  "styleConstants[3]",
+                                         "t":  "String",
+                                         "v":  "BorderBrush=\u003cLinearGradientBrush StartPoint=\"0,0\" EndPoint=\"1,1\"\u003e\u003cGradientStop Color=\"#F2FFFFFF\" Offset=\"0\" /\u003e\u003cGradientStop Color=\"#80CFE6FF\" Offset=\"0.25\" /\u003e\u003cGradientStop Color=\"#40A9CCF2\" Offset=\"0.55\" /\u003e\u003cGradientStop Color=\"#80CFE6FF\" Offset=\"0.8\" /\u003e\u003cGradientStop Color=\"#CCFFFFFF\" Offset=\"1\" /\u003e\u003c/LinearGradientBrush\u003e"
+                                     },
+                                     {
+                                         "n":  "styleConstants[4]",
+                                         "t":  "String",
+                                         "v":  "ElementBorderBrush=\u003cLinearGradientBrush StartPoint=\"0,0\" EndPoint=\"1,1\"\u003e\u003cGradientStop Color=\"#F2FFFFFF\" Offset=\"0\" /\u003e\u003cGradientStop Color=\"#80CFE6FF\" Offset=\"0.25\" /\u003e\u003cGradientStop Color=\"#40A9CCF2\" Offset=\"0.55\" /\u003e\u003cGradientStop Color=\"#80CFE6FF\" Offset=\"0.8\" /\u003e\u003cGradientStop Color=\"#CCFFFFFF\" Offset=\"1\" /\u003e\u003c/LinearGradientBrush\u003e"
+                                     },
+                                     {
+                                         "n":  "styleConstants[5]",
+                                         "t":  "String",
+                                         "v":  "BorderThickness=1.5"
+                                     },
+                                     {
+                                         "n":  "styleConstants[6]",
+                                         "t":  "String",
+                                         "v":  "ElementBorderThickness=1"
+                                     },
+                                     {
+                                         "n":  "styleConstants[7]",
+                                         "t":  "String",
+                                         "v":  "CornerRadius=28"
+                                     },
+                                     {
+                                         "n":  "styleConstants[8]",
+                                         "t":  "String",
+                                         "v":  "ElementCornerRadius=20"
+                                     },
+                                     {
+                                         "n":  "theme",
+                                         "t":  "String",
+                                         "v":  "LiquidGlass"
+                                     },
+                                     {
+                                         "n":  "themeResourceVariables[0]",
+                                         "t":  "String",
+                                         "v":  ""
+                                     }
+                                 ]
+                 },
+                 {
+                     "id":  "windows-11-file-explorer-styler",
+                     "version":  "1.7.2",
+                     "sha256":  "0EBCADED0BCC97B13AAAD4BE192A5890BAAB8887AA3C9FC11B903AC47276AA00",
+                     "ajustes":  [
+                                     {
+                                         "n":  "backgroundTranslucentEffect",
+                                         "t":  "String",
+                                         "v":  ""
+                                     },
+                                     {
+                                         "n":  "backgroundTranslucentEffectRegion",
+                                         "t":  "String",
+                                         "v":  ""
+                                     },
+                                     {
+                                         "n":  "controlStyles[0].styles[0]",
+                                         "t":  "String",
+                                         "v":  "Background:=\u003cAcrylicBrush TintColor=\"#F4F4F4\" TintOpacity=\"0.6\" /\u003e"
+                                     },
+                                     {
+                                         "n":  "controlStyles[0].target",
+                                         "t":  "String",
+                                         "v":  "ToolTip"
+                                     },
+                                     {
+                                         "n":  "explorerFrameContainerHeight",
+                                         "t":  "DWord",
+                                         "v":  0
+                                     },
+                                     {
+                                         "n":  "styleConstants[0]",
+                                         "t":  "String",
+                                         "v":  ""
+                                     },
+                                     {
+                                         "n":  "theme",
+                                         "t":  "String",
+                                         "v":  "Translucent Explorer11"
+                                     },
+                                     {
+                                         "n":  "themeResourceVariables[0]",
+                                         "t":  "String",
+                                         "v":  ""
+                                     },
+                                     {
+                                         "n":  "xamlDiagnosticsHandling",
+                                         "t":  "String",
+                                         "v":  "alert"
+                                     }
+                                 ]
+                 },
+                 {
+                     "id":  "taskbar-icon-size",
+                     "version":  "1.3.11",
+                     "sha256":  "0EF2201C39EC4E396503509B218768ABF25D98F09CAFA013D32E865A934BDB1F",
+                     "ajustes":  [
+                                     {
+                                         "n":  "IconSize",
+                                         "t":  "DWord",
+                                         "v":  32
+                                     },
+                                     {
+                                         "n":  "IconSizeSmall",
+                                         "t":  "DWord",
+                                         "v":  16
+                                     },
+                                     {
+                                         "n":  "TaskbarButtonWidth",
+                                         "t":  "DWord",
+                                         "v":  46
+                                     },
+                                     {
+                                         "n":  "TaskbarButtonWidthSmall",
+                                         "t":  "DWord",
+                                         "v":  32
+                                     },
+                                     {
+                                         "n":  "TaskbarHeight",
+                                         "t":  "DWord",
+                                         "v":  56
+                                     }
+                                 ]
+                 },
+                 {
+                     "id":  "taskbar-notification-icon-spacing",
+                     "version":  "1.5",
+                     "sha256":  "A7ED724EDC85602047387A99E663C55150B9CA04878ADCD3CA926D386DF61223",
+                     "ajustes":  [
+                                     {
+                                         "n":  "gridArrangement",
+                                         "t":  "String",
+                                         "v":  "rowFirstLeftToRight"
+                                     },
+                                     {
+                                         "n":  "notificationIconRows",
+                                         "t":  "DWord",
+                                         "v":  1
+                                     },
+                                     {
+                                         "n":  "notificationIconWidth",
+                                         "t":  "DWord",
+                                         "v":  24
+                                     },
+                                     {
+                                         "n":  "overflowIconsPerRow",
+                                         "t":  "DWord",
+                                         "v":  5
+                                     },
+                                     {
+                                         "n":  "overflowIconWidth",
+                                         "t":  "DWord",
+                                         "v":  32
+                                     }
+                                 ]
+                 },
+                 {
+                     "id":  "custom-corner-radius",
+                     "version":  "1.4",
+                     "sha256":  "305887D48507D5AE60DDA8077D3B851FF3FDCED9310F1AAE29C4C1BA11E1D51B",
+                     "ajustes":  [
+                                     {
+                                         "n":  "excludedPrograms[0]",
+                                         "t":  "String",
+                                         "v":  ""
+                                     },
+                                     {
+                                         "n":  "perCornerRadius",
+                                         "t":  "String",
+                                         "v":  ""
+                                     },
+                                     {
+                                         "n":  "radius",
+                                         "t":  "DWord",
+                                         "v":  24
+                                     },
+                                     {
+                                         "n":  "roundMaximizedAndSnapped",
+                                         "t":  "String",
+                                         "v":  "none"
+                                     },
+                                     {
+                                         "n":  "smallRadius",
+                                         "t":  "DWord",
+                                         "v":  10
+                                     },
+                                     {
+                                         "n":  "tooltipRadius",
+                                         "t":  "DWord",
+                                         "v":  -1
+                                     }
+                                 ]
+                 },
+                 {
+                     "id":  "lock-screen-clock-styler",
+                     "version":  "3.1.0",
+                     "sha256":  "0196FBA42C662F62CB5EB21A2B87E72AAE5AE620FA36B76213B8B23AECD0B7F4",
+                     "ajustes":  [
+                                     {
+                                         "n":  "ansiSettings.cardOpacity",
+                                         "t":  "DWord",
+                                         "v":  165
+                                     },
+                                     {
+                                         "n":  "ansiSettings.colorPreset",
+                                         "t":  "String",
+                                         "v":  "amber"
+                                     },
+                                     {
+                                         "n":  "ansiSettings.showGlow",
+                                         "t":  "DWord",
+                                         "v":  1
+                                     },
+                                     {
+                                         "n":  "ansiSettings.showPromptBar",
+                                         "t":  "DWord",
+                                         "v":  1
+                                     },
+                                     {
+                                         "n":  "clockAlignment",
+                                         "t":  "String",
+                                         "v":  "auto"
+                                     },
+                                     {
+                                         "n":  "clockFontSize",
+                                         "t":  "DWord",
+                                         "v":  0
+                                     },
+                                     {
+                                         "n":  "clockStyle",
+                                         "t":  "String",
+                                         "v":  "flip"
+                                     },
+                                     {
+                                         "n":  "cyberpunkSettings.chassisOpacity",
+                                         "t":  "DWord",
+                                         "v":  170
+                                     },
+                                     {
+                                         "n":  "cyberpunkSettings.colorPreset",
+                                         "t":  "String",
+                                         "v":  "default"
+                                     },
+                                     {
+                                         "n":  "cyberpunkSettings.showHeaderBar",
+                                         "t":  "DWord",
+                                         "v":  1
+                                     },
+                                     {
+                                         "n":  "flipSettings.cornerRadius",
+                                         "t":  "DWord",
+                                         "v":  -1
+                                     },
+                                     {
+                                         "n":  "flipSettings.digitColor",
+                                         "t":  "String",
+                                         "v":  "default"
+                                     },
+                                     {
+                                         "n":  "flipSettings.glassOpacity",
+                                         "t":  "DWord",
+                                         "v":  45
+                                     },
+                                     {
+                                         "n":  "flipSettings.showSplitSeam",
+                                         "t":  "DWord",
+                                         "v":  1
+                                     },
+                                     {
+                                         "n":  "hideDefaultWidgets",
+                                         "t":  "DWord",
+                                         "v":  1
+                                     },
+                                     {
+                                         "n":  "minimalistSettings.fontFamily",
+                                         "t":  "String",
+                                         "v":  "default"
+                                     },
+                                     {
+                                         "n":  "minimalistSettings.fontWeight",
+                                         "t":  "String",
+                                         "v":  "default"
+                                     },
+                                     {
+                                         "n":  "minimalistSettings.liquidGlass",
+                                         "t":  "DWord",
+                                         "v":  -1
+                                     },
+                                     {
+                                         "n":  "minimalistSettings.showShadow",
+                                         "t":  "DWord",
+                                         "v":  1
+                                     },
+                                     {
+                                         "n":  "minimalistSettings.textColor",
+                                         "t":  "String",
+                                         "v":  "default"
+                                     },
+                                     {
+                                         "n":  "minimalistSettings.verticalStretch",
+                                         "t":  "DWord",
+                                         "v":  175
+                                     },
+                                     {
+                                         "n":  "pixelSettings.backplateOpacity",
+                                         "t":  "DWord",
+                                         "v":  32
+                                     },
+                                     {
+                                         "n":  "pixelSettings.dotShape",
+                                         "t":  "String",
+                                         "v":  "circle"
+                                     },
+                                     {
+                                         "n":  "pixelSettings.ledColor",
+                                         "t":  "String",
+                                         "v":  "default"
+                                     },
+                                     {
+                                         "n":  "pixelSettings.showBackplate",
+                                         "t":  "DWord",
+                                         "v":  1
+                                     },
+                                     {
+                                         "n":  "showBatteryStatus",
+                                         "t":  "DWord",
+                                         "v":  0
+                                     },
+                                     {
+                                         "n":  "showDateCapsule",
+                                         "t":  "DWord",
+                                         "v":  1
+                                     },
+                                     {
+                                         "n":  "showSeconds",
+                                         "t":  "String",
+                                         "v":  "auto"
+                                     },
+                                     {
+                                         "n":  "timeFormat",
+                                         "t":  "String",
+                                         "v":  "auto"
+                                     },
+                                     {
+                                         "n":  "verticalOffset",
+                                         "t":  "DWord",
+                                         "v":  0
+                                     },
+                                     {
+                                         "n":  "verticalSettings.fontFamily",
+                                         "t":  "String",
+                                         "v":  "default"
+                                     },
+                                     {
+                                         "n":  "verticalSettings.liquidGlass",
+                                         "t":  "DWord",
+                                         "v":  0
+                                     },
+                                     {
+                                         "n":  "verticalSettings.minuteOpacity",
+                                         "t":  "DWord",
+                                         "v":  0
+                                     },
+                                     {
+                                         "n":  "verticalSettings.rowSpacing",
+                                         "t":  "DWord",
+                                         "v":  0
+                                     },
+                                     {
+                                         "n":  "verticalSettings.showShadow",
+                                         "t":  "DWord",
+                                         "v":  1
+                                     },
+                                     {
+                                         "n":  "verticalSettings.textColor",
+                                         "t":  "String",
+                                         "v":  "default"
+                                     },
+                                     {
+                                         "n":  "verticalSettings.variant",
+                                         "t":  "String",
+                                         "v":  "bahnschrift"
+                                     }
+                                 ]
+                 }
+             ]
+}
