@@ -12,7 +12,7 @@ Barra de tareas flotante, vidrio en menús y Explorador, esquinas redondeadas y 
 ## Qué hace
 
 - Instala [Windhawk](https://windhawk.net) con `winget` si no está (acepta sus condiciones de instalación por ti).
-- Descarga el código oficial de 8 mods, comprueba que sea el mismo que se probó y lo compila en tu equipo.
+- Descarga el código oficial de 9 mods, comprueba que sea el mismo que se probó y lo compila en tu equipo.
 - Guarda una copia de los ajustes de Windhawk anteriores y aplica los de `ajustes.json`. Si ya usabas esos mods, sus ajustes se reemplazan.
 - Agrega `dwm.exe` a la lista de inclusión de procesos de Windhawk, necesaria para las esquinas redondeadas.
 - Cambia: apps en modo claro, sistema en modo oscuro, transparencia activada y búsqueda como icono.

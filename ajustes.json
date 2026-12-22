@@ -1364,6 +1364,38 @@
                                          "v":  "bahnschrift"
                                      }
                                  ]
+                 },
+                 {
+                     "id":  "windows-11-settings-styler",
+                     "version":  "1.2.1",
+                     "sha256":  "0F83FD190ADC2089E068B517694FBE180BB4E81BE89D688F5A165718C7B9BE2E",
+                     "ajustes":  [
+                                      {
+                                          "n":  "controlStyles[0].styles[0]",
+                                          "t":  "String",
+                                          "v":  ""
+                                      },
+                                      {
+                                          "n":  "controlStyles[0].target",
+                                          "t":  "String",
+                                          "v":  ""
+                                      },
+                                      {
+                                          "n":  "styleConstants[0]",
+                                          "t":  "String",
+                                          "v":  ""
+                                      },
+                                      {
+                                          "n":  "theme",
+                                          "t":  "String",
+                                          "v":  ""
+                                      },
+                                      {
+                                          "n":  "themeResourceVariables[0]",
+                                          "t":  "String",
+                                          "v":  ""
+                                      }
+                                 ]
                  }
              ]
 }

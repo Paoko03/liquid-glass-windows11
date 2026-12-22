@@ -2,7 +2,7 @@
 $ErrorActionPreference = 'Stop'
 $ids = 'windows-11-taskbar-styler', 'windows-11-start-menu-styler', 'windows-11-notification-center-styler',
        'windows-11-file-explorer-styler', 'taskbar-icon-size', 'taskbar-notification-icon-spacing',
-       'custom-corner-radius', 'lock-screen-clock-styler'
+       'custom-corner-radius', 'lock-screen-clock-styler', 'windows-11-settings-styler'
 $tmp = Join-Path $env:TEMP 'lg-fuente.cpp'
 $mods = foreach ($id in $ids) {
     $key = [Microsoft.Win32.Registry]::LocalMachine.OpenSubKey("SOFTWARE\Windhawk\Engine\Mods\$id")
