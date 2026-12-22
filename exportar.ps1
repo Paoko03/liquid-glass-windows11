@@ -19,6 +19,7 @@ $mods = foreach ($id in $ids) {
     }
 }
 Remove-Item $tmp
-$json = [ordered]@{ windhawk = '1.7.3'; mods = @($mods) } | ConvertTo-Json -Depth 6
+# custom-corner-radius actua en dwm.exe, que Windhawk excluye si no esta en su lista de inclusion
+$json = [ordered]@{ windhawk = '1.7.3'; inclusion = @('dwm.exe'); mods = @($mods) } | ConvertTo-Json -Depth 6
 [IO.File]::WriteAllText((Join-Path $PSScriptRoot 'ajustes.json'), $json, (New-Object Text.UTF8Encoding $false))
 "ajustes.json: $(@($mods).Count) mods"

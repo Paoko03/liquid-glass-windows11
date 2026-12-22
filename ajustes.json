@@ -1,5 +1,8 @@
 {
     "windhawk":  "1.7.3",
+    "inclusion":  [
+                      "dwm.exe"
+                  ],
     "mods":  [
                  {
                      "id":  "windows-11-taskbar-styler",
