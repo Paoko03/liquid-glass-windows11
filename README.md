@@ -1,6 +1,6 @@
 # Liquid Glass para Windows 11
 
-Barra de tareas flotante, vidrio en menús y Explorador, esquinas redondeadas y barra que se oculta solo al maximizar.
+Barra de tareas flotante, vidrio en menús, Explorador y Configuración, esquinas redondeadas y barra que se oculta solo al maximizar.
 
 ## Instalar
 

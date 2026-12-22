@@ -1373,12 +1373,32 @@
                                       {
                                           "n":  "controlStyles[0].styles[0]",
                                           "t":  "String",
-                                          "v":  ""
+                                          "v":  "RequestedTheme=2"
                                       },
                                       {
                                           "n":  "controlStyles[0].target",
                                           "t":  "String",
-                                          "v":  ""
+                                          "v":  "Frame#PermanentNavRootFrame, Grid#RootPageGrid, Grid#TitleBar, Grid#AppTitleBar"
+                                      },
+                                      {
+                                          "n":  "controlStyles[1].styles[0]",
+                                          "t":  "String",
+                                          "v":  "Background:=<AcrylicBrush BackgroundSource=\"HostBackdrop\" FallbackColor=\"#FF202020\" TintColor=\"#101010\" TintLuminosityOpacity=\"0.7\" TintOpacity=\"0.5\"/>"
+                                      },
+                                      {
+                                          "n":  "controlStyles[1].target",
+                                          "t":  "String",
+                                          "v":  "Grid#PaneRoot, SplitView#RootSplitView > Grid > Grid#ContentRoot > Border > Grid#ContentGrid"
+                                      },
+                                      {
+                                          "n":  "controlStyles[2].styles[0]",
+                                          "t":  "String",
+                                          "v":  "Background:=<LinearGradientBrush StartPoint=\"0,0\" EndPoint=\"1,0\"><GradientStop Color=\"#00FFFFFF\" Offset=\"0.8\"/><GradientStop Color=\"#58FFFFFF\" Offset=\"0.94\"/></LinearGradientBrush>"
+                                      },
+                                      {
+                                          "n":  "controlStyles[2].target",
+                                          "t":  "String",
+                                          "v":  "Grid#AppTitleBar"
                                       },
                                       {
                                           "n":  "styleConstants[0]",
@@ -1388,7 +1408,7 @@
                                       {
                                           "n":  "theme",
                                           "t":  "String",
-                                          "v":  ""
+                                          "v":  "Translucent_Seamless"
                                       },
                                       {
                                           "n":  "themeResourceVariables[0]",
