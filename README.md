@@ -21,7 +21,7 @@ Barra de tareas flotante, vidrio en menús, Explorador y Configuración, esquina
 
 ## La barra
 
-Queda siempre visible y las apps maximizadas ocupan todo el alto de la pantalla, por detrás de ella.
+Queda siempre visible y las apps maximizadas ocupan todo el alto de la pantalla, por detrás de ella. En los espacios vacíos entre sus secciones, los clics llegan a la app.
 
 - **Ocultarla o mostrarla:** clic en el icono de la flecha, junto al reloj, o Ctrl+Alt+H. Oculta, se asoma al llevar el mouse al borde inferior.
 - **Ocultamiento automático:** clic derecho en ese icono → *Ocultar sola al maximizar*. Viene apagado y se recuerda al reiniciar.

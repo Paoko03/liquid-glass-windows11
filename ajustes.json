@@ -12,7 +12,7 @@
                                      {
                                          "n":  "clickThroughTaskbar",
                                          "t":  "DWord",
-                                         "v":  0
+                                         "v":  1
                                      },
                                      {
                                          "n":  "controlStyles[0].styles[0]",
