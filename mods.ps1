@@ -13,11 +13,19 @@ $exe = Join-Path $windhawk 'windhawk.exe'
 if (-not (Test-Path $exe)) {
     if ($Prueba) { throw 'La prueba necesita Windhawk instalado.' }
     if (-not (Get-Command winget -ErrorAction SilentlyContinue)) {
+        # En un Windows recien instalado winget existe, pero tarda en registrarse para el usuario
+        'Registrando winget...'
+        try { Add-AppxPackage -RegisterByFamilyName -MainPackage Microsoft.DesktopAppInstaller_8wekyb3d8bbwe } catch { Write-Host $_ }
+    }
+    if (-not (Get-Command winget -ErrorAction SilentlyContinue)) {
         throw 'No esta winget. Instala Windhawk desde https://windhawk.net y vuelve a ejecutar.'
     }
     'Instalando Windhawk...'
-    winget install -e --id RamenSoftware.Windhawk --version $config.windhawk --silent --accept-package-agreements --accept-source-agreements
-    if (-not (Test-Path $exe)) { throw 'No se pudo instalar Windhawk.' }
+    winget install -e --id RamenSoftware.Windhawk --source winget --version $config.windhawk --silent --accept-package-agreements --accept-source-agreements
+    $code = $LASTEXITCODE
+    if (-not (Test-Path $exe)) {
+        throw ('No se pudo instalar Windhawk (winget termino con el codigo 0x{0:X8}). Instala la version {1} desde https://windhawk.net y vuelve a ejecutar.' -f $code, $config.windhawk)
+    }
     Start-Sleep 5
 }
 
@@ -28,16 +36,21 @@ function Resolve-Dir($p) { $p = [Environment]::ExpandEnvironmentVariables($p); i
 $compiler = Resolve-Dir $ini.CompilerPath
 $engine = Resolve-Dir $ini.EnginePath
 $realData = Resolve-Dir $ini.AppDataPath
+# Windhawk 2.0 no trae el compilador salvo que se pida al instalarlo
+if (-not (Test-Path (Join-Path $compiler 'bin\clang++.exe'))) {
+    throw 'Este Windhawk no tiene el compilador de mods. Agrega sus herramientas de desarrollo con el instalador de Windhawk y vuelve a ejecutar.'
+}
 
 if ($Prueba) {
     $data = $Prueba
     $hive = [Microsoft.Win32.Registry]::CurrentUser
-    $modsPath = 'Software\LiquidGlassPrueba\Mods'
+    $enginePath = 'Software\LiquidGlassPrueba'
 } else {
     $data = $realData
     $hive = [Microsoft.Win32.Registry]::LocalMachine
-    $modsPath = 'SOFTWARE\Windhawk\Engine\Mods'
+    $enginePath = 'SOFTWARE\Windhawk\Engine'
 }
+$modsPath = "$enginePath\Mods"
 $dllDir = Join-Path $data 'Engine\Mods\64'
 $srcDir = Join-Path $data 'ModsSource'
 New-Item -ItemType Directory -Force $dllDir, $srcDir | Out-Null
@@ -116,6 +129,14 @@ foreach ($item in $plan) {
     $key.SetValue('SettingsChangeTime', $now, 'DWord')
     $settings.Close(); $key.Close()
 }
+
+# Windhawk no entra en procesos criticos como dwm.exe (esquinas redondeadas) si no estan en
+# su lista de inclusion. Se agregan sin quitar los que ya hubiera.
+$key = $hive.CreateSubKey("$enginePath\Settings")
+$included = @("$($key.GetValue('Include'))" -split '\|' | Where-Object { $_ })
+$missing = @($config.inclusion | Where-Object { $_ -notin $included })
+if ($missing) { $key.SetValue('Include', (($included + $missing) -join '|')) }
+$key.Close()
 
 # Para que los mods aparezcan en la ventana de Windhawk
 $profilePath = Join-Path $data 'userprofile.json'

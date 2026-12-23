@@ -1,5 +1,8 @@
 {
     "windhawk":  "1.7.3",
+    "inclusion":  [
+                      "dwm.exe"
+                  ],
     "mods":  [
                  {
                      "id":  "windows-11-taskbar-styler",
@@ -624,7 +627,7 @@
                                      {
                                          "n":  "controlStyles[4].styles[2]",
                                          "t":  "String",
-                                         "v":  "RenderTransform:=\u003cTranslateTransform X=\"22\" /\u003e"
+                                         "v":  "RenderTransform:=\u003cTranslateTransform X=\"9\" /\u003e"
                                      },
                                      {
                                          "n":  "controlStyles[4].target",
@@ -1360,6 +1363,58 @@
                                          "t":  "String",
                                          "v":  "bahnschrift"
                                      }
+                                 ]
+                 },
+                 {
+                     "id":  "windows-11-settings-styler",
+                     "version":  "1.2.1",
+                     "sha256":  "0F83FD190ADC2089E068B517694FBE180BB4E81BE89D688F5A165718C7B9BE2E",
+                     "ajustes":  [
+                                      {
+                                          "n":  "controlStyles[0].styles[0]",
+                                          "t":  "String",
+                                          "v":  "RequestedTheme=2"
+                                      },
+                                      {
+                                          "n":  "controlStyles[0].target",
+                                          "t":  "String",
+                                          "v":  "Frame#PermanentNavRootFrame, Grid#RootPageGrid, Grid#TitleBar, Grid#AppTitleBar"
+                                      },
+                                      {
+                                          "n":  "controlStyles[1].styles[0]",
+                                          "t":  "String",
+                                          "v":  "Background:=<AcrylicBrush BackgroundSource=\"HostBackdrop\" FallbackColor=\"#FF202020\" TintColor=\"#101010\" TintLuminosityOpacity=\"0.7\" TintOpacity=\"0.5\"/>"
+                                      },
+                                      {
+                                          "n":  "controlStyles[1].target",
+                                          "t":  "String",
+                                          "v":  "Grid#PaneRoot, SplitView#RootSplitView > Grid > Grid#ContentRoot > Border > Grid#ContentGrid"
+                                      },
+                                      {
+                                          "n":  "controlStyles[2].styles[0]",
+                                          "t":  "String",
+                                          "v":  "Background:=<LinearGradientBrush StartPoint=\"0,0\" EndPoint=\"1,0\"><GradientStop Color=\"#00FFFFFF\" Offset=\"0.8\"/><GradientStop Color=\"#58FFFFFF\" Offset=\"0.94\"/></LinearGradientBrush>"
+                                      },
+                                      {
+                                          "n":  "controlStyles[2].target",
+                                          "t":  "String",
+                                          "v":  "Grid#AppTitleBar"
+                                      },
+                                      {
+                                          "n":  "styleConstants[0]",
+                                          "t":  "String",
+                                          "v":  ""
+                                      },
+                                      {
+                                          "n":  "theme",
+                                          "t":  "String",
+                                          "v":  "Translucent_Seamless"
+                                      },
+                                      {
+                                          "n":  "themeResourceVariables[0]",
+                                          "t":  "String",
+                                          "v":  ""
+                                      }
                                  ]
                  }
              ]

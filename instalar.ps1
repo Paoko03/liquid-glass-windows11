@@ -1,6 +1,17 @@
 # Instala el aspecto Liquid Glass. Se ejecuta como usuario normal (doble clic en
 # Instalar.cmd); solo la parte de Windhawk pide permiso de administrador.
 $ErrorActionPreference = 'Stop'
+
+# Smart App Control bloquea los mods y AutoOcultar.exe porque se compilan aqui, sin firma.
+# Va primero y solo con cmdlets: con el control activo PowerShell queda restringido.
+$policy = Get-ItemProperty 'HKLM:\SYSTEM\CurrentControlSet\Control\CI\Policy' -ErrorAction SilentlyContinue
+if ($policy.VerifiedAndReputablePolicyState -eq 1) {
+    throw 'Smart App Control esta activado y bloquearia los mods. No se cambio nada. Lee "Smart App Control" en README.md.'
+}
+if ($policy.VerifiedAndReputablePolicyState -eq 2) {
+    Write-Host 'Aviso: Smart App Control esta en evaluacion. Si Windows lo activa mas adelante, bloqueara los mods.' -ForegroundColor Yellow
+}
+
 $build = [Environment]::OSVersion.Version.Build
 if ($build -lt 22000) { throw "Hace falta Windows 11 (este equipo es la compilacion $build)." }
 if ($env:PROCESSOR_ARCHITECTURE -ne 'AMD64') { throw 'Solo esta preparado para equipos x64.' }
