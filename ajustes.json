@@ -964,6 +964,121 @@
                                          "v":  "Grid"
                                      },
                                      {
+                                         "n":  "controlStyles[1].styles[0]",
+                                         "t":  "String",
+                                         "v":  "BorderThickness=0"
+                                     },
+                                     {
+                                         "n":  "controlStyles[1].target",
+                                         "t":  "String",
+                                         "v":  "Windows.UI.Xaml.Controls.ContentPresenter \u003e Windows.UI.Xaml.Controls.Border"
+                                     },
+                                     {
+                                         "n":  "controlStyles[2].styles[0]",
+                                         "t":  "String",
+                                         "v":  "BorderThickness=0"
+                                     },
+                                     {
+                                         "n":  "controlStyles[2].target",
+                                         "t":  "String",
+                                         "v":  "Windows.UI.Xaml.Controls.Grid[AutomationProperties.LocalizedLandmarkType = Footer]"
+                                     },
+                                     {
+                                         "n":  "controlStyles[3].styles[0]",
+                                         "t":  "String",
+                                         "v":  "BorderThickness=$BorderThickness"
+                                     },
+                                     {
+                                         "n":  "controlStyles[3].styles[1]",
+                                         "t":  "String",
+                                         "v":  "BorderBrush:=$BorderBrush"
+                                     },
+                                     {
+                                         "n":  "controlStyles[3].target",
+                                         "t":  "String",
+                                         "v":  "Grid#ControlCenterRegion"
+                                     },
+                                     {
+                                         "n":  "controlStyles[4].styles[0]",
+                                         "t":  "String",
+                                         "v":  "BorderThickness=0"
+                                     },
+                                     {
+                                         "n":  "controlStyles[4].styles[1]",
+                                         "t":  "String",
+                                         "v":  "Margin=5,0,5,4"
+                                     },
+                                     {
+                                         "n":  "controlStyles[4].target",
+                                         "t":  "String",
+                                         "v":  "ActionCenter.NotificationListViewItem"
+                                     },
+                                     {
+                                         "n":  "controlStyles[5].styles[0]",
+                                         "t":  "String",
+                                         "v":  "Margin=5,6,5,0"
+                                     },
+                                     {
+                                         "n":  "controlStyles[5].styles[1]",
+                                         "t":  "String",
+                                         "v":  "Height=40"
+                                     },
+                                     {
+                                         "n":  "controlStyles[5].target",
+                                         "t":  "String",
+                                         "v":  "Windows.UI.Xaml.Controls.ListViewHeaderItem"
+                                     },
+                                     {
+                                         "n":  "controlStyles[6].styles[0]",
+                                         "t":  "String",
+                                         "v":  "Background:=$ElementBackground2"
+                                     },
+                                     {
+                                         "n":  "controlStyles[6].styles[1]",
+                                         "t":  "String",
+                                         "v":  "CornerRadius=20,20,0,0"
+                                     },
+                                     {
+                                         "n":  "controlStyles[6].styles[2]",
+                                         "t":  "String",
+                                         "v":  "BorderThickness=1,1,1,0"
+                                     },
+                                     {
+                                         "n":  "controlStyles[6].styles[3]",
+                                         "t":  "String",
+                                         "v":  "BorderBrush:=\u003cLinearGradientBrush StartPoint=\"0,0\" EndPoint=\"0,1\"\u003e\u003cGradientStop Color=\"#CCFFFFFF\" Offset=\"0\" /\u003e\u003cGradientStop Color=\"#80FFFFFF\" Offset=\"1\" /\u003e\u003c/LinearGradientBrush\u003e"
+                                     },
+                                     {
+                                         "n":  "controlStyles[6].target",
+                                         "t":  "String",
+                                         "v":  "ActionCenter.NotificationListViewHeaderItem \u003e Grid#RootGrid \u003e ContentPresenter#ContentPresenter"
+                                     },
+                                     {
+                                         "n":  "controlStyles[7].styles[0]",
+                                         "t":  "String",
+                                         "v":  "Margin=0"
+                                     },
+                                     {
+                                         "n":  "controlStyles[7].styles[1]",
+                                         "t":  "String",
+                                         "v":  "CornerRadius=0,0,20,20"
+                                     },
+                                     {
+                                         "n":  "controlStyles[7].styles[2]",
+                                         "t":  "String",
+                                         "v":  "BorderThickness=1,0,1,1"
+                                     },
+                                     {
+                                         "n":  "controlStyles[7].styles[3]",
+                                         "t":  "String",
+                                         "v":  "BorderBrush:=\u003cLinearGradientBrush StartPoint=\"0,0\" EndPoint=\"0,1\"\u003e\u003cGradientStop Color=\"#80FFFFFF\" Offset=\"0\" /\u003e\u003cGradientStop Color=\"#40FFFFFF\" Offset=\"0.5\" /\u003e\u003cGradientStop Color=\"#B3FFFFFF\" Offset=\"1\" /\u003e\u003c/LinearGradientBrush\u003e"
+                                     },
+                                     {
+                                         "n":  "controlStyles[7].target",
+                                         "t":  "String",
+                                         "v":  "ActionCenter.FlexibleItemView \u003e Grid#MainGrid \u003e Grid#ItemGrid \u003e Grid \u003e Border#ItemOpaquePlating"
+                                     },
+                                     {
                                          "n":  "styleConstants[0]",
                                          "t":  "String",
                                          "v":  "Background=\u003cWindhawkBlur BlurAmount=\"18\" TintColor=\"#59383838\" /\u003e"
@@ -1370,51 +1485,51 @@
                      "version":  "1.2.1",
                      "sha256":  "0F83FD190ADC2089E068B517694FBE180BB4E81BE89D688F5A165718C7B9BE2E",
                      "ajustes":  [
-                                      {
-                                          "n":  "controlStyles[0].styles[0]",
-                                          "t":  "String",
-                                          "v":  "RequestedTheme=2"
-                                      },
-                                      {
-                                          "n":  "controlStyles[0].target",
-                                          "t":  "String",
-                                          "v":  "Frame#PermanentNavRootFrame, Grid#RootPageGrid, Grid#TitleBar, Grid#AppTitleBar"
-                                      },
-                                      {
-                                          "n":  "controlStyles[1].styles[0]",
-                                          "t":  "String",
-                                          "v":  "Background:=<AcrylicBrush BackgroundSource=\"HostBackdrop\" FallbackColor=\"#FF202020\" TintColor=\"#101010\" TintLuminosityOpacity=\"0.7\" TintOpacity=\"0.5\"/>"
-                                      },
-                                      {
-                                          "n":  "controlStyles[1].target",
-                                          "t":  "String",
-                                          "v":  "Grid#PaneRoot, SplitView#RootSplitView > Grid > Grid#ContentRoot > Border > Grid#ContentGrid"
-                                      },
-                                      {
-                                          "n":  "controlStyles[2].styles[0]",
-                                          "t":  "String",
-                                          "v":  "Background:=<LinearGradientBrush StartPoint=\"0,0\" EndPoint=\"1,0\"><GradientStop Color=\"#00FFFFFF\" Offset=\"0.8\"/><GradientStop Color=\"#58FFFFFF\" Offset=\"0.94\"/></LinearGradientBrush>"
-                                      },
-                                      {
-                                          "n":  "controlStyles[2].target",
-                                          "t":  "String",
-                                          "v":  "Grid#AppTitleBar"
-                                      },
-                                      {
-                                          "n":  "styleConstants[0]",
-                                          "t":  "String",
-                                          "v":  ""
-                                      },
-                                      {
-                                          "n":  "theme",
-                                          "t":  "String",
-                                          "v":  "Translucent_Seamless"
-                                      },
-                                      {
-                                          "n":  "themeResourceVariables[0]",
-                                          "t":  "String",
-                                          "v":  ""
-                                      }
+                                     {
+                                         "n":  "controlStyles[0].styles[0]",
+                                         "t":  "String",
+                                         "v":  "RequestedTheme=2"
+                                     },
+                                     {
+                                         "n":  "controlStyles[0].target",
+                                         "t":  "String",
+                                         "v":  "Frame#PermanentNavRootFrame, Grid#RootPageGrid, Grid#TitleBar, Grid#AppTitleBar"
+                                     },
+                                     {
+                                         "n":  "controlStyles[1].styles[0]",
+                                         "t":  "String",
+                                         "v":  "Background:=\u003cAcrylicBrush BackgroundSource=\"HostBackdrop\" FallbackColor=\"#FF202020\" TintColor=\"#101010\" TintLuminosityOpacity=\"0.7\" TintOpacity=\"0.5\"/\u003e"
+                                     },
+                                     {
+                                         "n":  "controlStyles[1].target",
+                                         "t":  "String",
+                                         "v":  "Grid#PaneRoot, SplitView#RootSplitView \u003e Grid \u003e Grid#ContentRoot \u003e Border \u003e Grid#ContentGrid"
+                                     },
+                                     {
+                                         "n":  "controlStyles[2].styles[0]",
+                                         "t":  "String",
+                                         "v":  "Background:=\u003cLinearGradientBrush StartPoint=\"0,0\" EndPoint=\"1,0\"\u003e\u003cGradientStop Color=\"#00FFFFFF\" Offset=\"0.8\"/\u003e\u003cGradientStop Color=\"#58FFFFFF\" Offset=\"0.94\"/\u003e\u003c/LinearGradientBrush\u003e"
+                                     },
+                                     {
+                                         "n":  "controlStyles[2].target",
+                                         "t":  "String",
+                                         "v":  "Grid#AppTitleBar"
+                                     },
+                                     {
+                                         "n":  "styleConstants[0]",
+                                         "t":  "String",
+                                         "v":  ""
+                                     },
+                                     {
+                                         "n":  "theme",
+                                         "t":  "String",
+                                         "v":  "Translucent_Seamless"
+                                     },
+                                     {
+                                         "n":  "themeResourceVariables[0]",
+                                         "t":  "String",
+                                         "v":  ""
+                                     }
                                  ]
                  }
              ]
