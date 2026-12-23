@@ -9,6 +9,10 @@ Barra de tareas flotante, vidrio en menús, Explorador y Configuración, esquina
 3. Acepta el permiso de administrador.
 4. Cierra sesión y vuelve a entrar.
 
+## Actualizar
+
+Descarga el ZIP de nuevo y ejecuta `Instalar.cmd` encima; no hace falta desinstalar. Reemplaza el programa de la barra y vuelve a aplicar los ajustes de `ajustes.json`. Si Windhawk pregunta si quieres reiniciar el Explorador, responde *Sí*.
+
 ## Qué hace
 
 - Instala [Windhawk](https://windhawk.net) con `winget` si no está (acepta sus condiciones de instalación por ti).
