@@ -25,6 +25,8 @@ $home2 = Join-Path $env:USERPROFILE 'LiquidGlass'
 $exe = Join-Path $home2 'AutoOcultar.exe'
 if (Test-Path $exe) { & $exe /detener }
 Remove-Item (Join-Path ([Environment]::GetFolderPath('Startup')) 'LiquidGlass auto-ocultar.lnk') -ErrorAction SilentlyContinue
+Remove-Item (Join-Path ([Environment]::GetFolderPath('Desktop')) 'Ocultar barra.lnk') -ErrorAction SilentlyContinue
+Unregister-ScheduledTask -TaskName 'LiquidGlass barra' -Confirm:$false -ErrorAction SilentlyContinue
 
 $previous = Join-Path $home2 'antes.json'
 if (Test-Path $previous) {

@@ -1,6 +1,6 @@
 # Liquid Glass para Windows 11
 
-Barra de tareas flotante, vidrio en menús, Explorador y Configuración, esquinas redondeadas y barra que se oculta solo al maximizar.
+Barra de tareas flotante, vidrio en menús, Explorador y Configuración, esquinas redondeadas y un botón para ocultar la barra.
 
 ## Instalar
 
@@ -16,7 +16,15 @@ Barra de tareas flotante, vidrio en menús, Explorador y Configuración, esquina
 - Guarda una copia de los ajustes de Windhawk anteriores y aplica los de `ajustes.json`. Si ya usabas esos mods, sus ajustes se reemplazan.
 - Agrega `dwm.exe` a la lista de inclusión de procesos de Windhawk, necesaria para las esquinas redondeadas.
 - Cambia: apps en modo claro, sistema en modo oscuro, transparencia activada y búsqueda como icono.
-- Compila `AutoOcultar.exe` en `%USERPROFILE%\LiquidGlass` y lo deja en el Inicio.
+- Compila `AutoOcultar.exe` en `%USERPROFILE%\LiquidGlass` y crea una tarea programada que lo abre al iniciar sesión.
+- Deja en el escritorio el acceso directo *Ocultar barra* (Ctrl+Alt+H).
+
+## La barra
+
+Queda siempre visible y las apps maximizadas ocupan todo el alto de la pantalla, por detrás de ella.
+
+- **Ocultarla o mostrarla:** clic en el icono de la flecha, junto al reloj, o Ctrl+Alt+H. Oculta, se asoma al llevar el mouse al borde inferior.
+- **Ocultamiento automático:** clic derecho en ese icono → *Ocultar sola al maximizar*. Viene apagado y se recuerda al reiniciar.
 
 ## Requisitos
 
