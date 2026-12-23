@@ -1,13 +1,21 @@
-// Oculta la barra de tareas solo cuando la ventana activa esta maximizada o en
-// pantalla completa. No consulta en bucle: Windows avisa cuando algo cambia.
-//   AutoOcultar.exe           vigila
-//   AutoOcultar.exe /detener  cierra el vigilante y deja la barra visible
+// Barra de tareas flotante: siempre visible y con las apps maximizadas a todo el alto,
+// por detras de la barra. No consulta en bucle: Windows avisa cuando algo cambia.
+//   Icono junto al reloj   clic: oculta o muestra la barra; clic derecho: perfil automatico
+//   AutoOcultar.exe            vigila
+//   AutoOcultar.exe /alternar  oculta o muestra la barra (lo usa el atajo Ctrl+Alt+H)
+//   AutoOcultar.exe /detener   cierra el vigilante y deja la barra visible
+// Con el perfil automatico (apagado por defecto, se guarda en AutoOcultar.ini) la barra
+// se oculta sola cuando la ventana activa esta maximizada o en pantalla completa.
 // Se compila con el csc.exe que trae Windows (ver instalar-auto-ocultar.ps1).
 using System;
+using System.Drawing;
+using System.Drawing.Drawing2D;
+using System.IO;
 using System.Runtime.InteropServices;
 using System.Text;
 using System.Threading;
 using System.Windows.Forms;
+using Microsoft.Win32;
 
 static class AutoOcultar {
     [StructLayout(LayoutKind.Sequential)]
@@ -40,10 +48,19 @@ static class AutoOcultar {
     [DllImport("user32.dll")] static extern bool UnhookWinEvent(IntPtr hook);
     [DllImport("dwmapi.dll")] static extern int DwmGetWindowAttribute(IntPtr h, int attr, out int value, int size);
 
+    [DllImport("user32.dll", CharSet = CharSet.Unicode)] static extern IntPtr FindWindowEx(IntPtr parent, IntPtr after, string c, string w);
+    [DllImport("user32.dll")] static extern bool SystemParametersInfo(int action, int param, ref RECT r, int flags);
+    [DllImport("user32.dll")] static extern bool SetWindowPos(IntPtr h, IntPtr after, int x, int y, int w, int height, int flags);
+    [DllImport("user32.dll")] static extern bool SetForegroundWindow(IntPtr h);
+    [DllImport("user32.dll", CharSet = CharSet.Unicode)] static extern int RegisterWindowMessage(string name);
+    [DllImport("user32.dll")] static extern bool DestroyIcon(IntPtr icon);
+
     const int GWL_EXSTYLE = -20, TOPMOST = 0x8, TOOLWINDOW = 0x80, NOACTIVATE = 0x08000000;
     const uint FOREGROUND = 0x0003, MOVESIZEEND = 0x000B, MINIMIZESTART = 0x0016, MINIMIZEEND = 0x0017,
                OBJECT_DESTROY = 0x8001, LOCATIONCHANGE = 0x800B;
     const string Stop = @"Local\LiquidGlass.AutoOcultar.Detener";
+    const string Toggle = @"Local\LiquidGlass.AutoOcultar.Alternar";
+    static readonly string Config = Path.ChangeExtension(Application.ExecutablePath, ".ini");
 
     // Superficies del shell: nunca cuentan como aplicacion
     static readonly string[] Shell = {
@@ -52,7 +69,13 @@ static class AutoOcultar {
         "ControlCenterWindow", "MultitaskingViewFrame", "ForegroundStaging", "#32768"
     };
 
-    static System.Windows.Forms.Timer timer;
+    static System.Windows.Forms.Timer timer;        // perfil automatico
+    static System.Windows.Forms.Timer areaTimer;    // area de las ventanas maximizadas
+    static NotifyIcon tray;
+    static MenuItem autoItem, toggleItem;
+    static bool auto, hidden;
+    static int areaTries;
+    static IntPtr lastApp;
     static WinEventProc callback;   // referencia viva para que el GC no lo libere
     static IntPtr processHook;
     static uint hookedPid;
@@ -107,12 +130,144 @@ static class AutoOcultar {
         return data;
     }
 
-    static void SetAutoHide(bool hide) {
+    static bool IsAutoHide() {
         var data = Data();
-        if ((((long)SHAppBarMessage(4, ref data) & 1) != 0) == hide) return;
-        data = Data();
-        data.lParam = (IntPtr)(hide ? 1 : 2);
-        SHAppBarMessage(10, ref data);
+        return ((long)SHAppBarMessage(4, ref data) & 1) != 0;
+    }
+
+    static void SetAutoHide(bool hide) {
+        if (IsAutoHide() != hide) {
+            var data = Data();
+            data.lParam = (IntPtr)(hide ? 1 : 2);
+            SHAppBarMessage(10, ref data);
+        }
+        hidden = hide;
+        UpdateTray();
+        CheckArea();
+    }
+
+    // Windows reserva la franja de la barra visible. Se le devuelve a las ventanas
+    // maximizadas; con full = false se vuelve a reservar (al cerrar el vigilante).
+    // Devuelve false si alguna barra aun se esta moviendo y hay que reintentar.
+    static bool SetArea(bool full) {
+        bool done = true;
+        foreach (string name in new[] { "Shell_TrayWnd", "Shell_SecondaryTrayWnd" }) {
+            IntPtr bar = IntPtr.Zero;
+            while ((bar = FindWindowEx(IntPtr.Zero, bar, name, null)) != IntPtr.Zero) {
+                RECT b;
+                var info = new MONITORINFO();
+                info.cbSize = Marshal.SizeOf(typeof(MONITORINFO));
+                IntPtr monitor = MonitorFromWindow(bar, 2);
+                if (!GetWindowRect(bar, out b) || !GetMonitorInfo(monitor, ref info)) continue;
+                int bottom = info.rcMonitor.bottom, from = info.rcWork.bottom, to = full ? bottom : b.top;
+                if (from == to) continue;
+                // Solo la franja de la barra: otras barras acopladas conservan la suya
+                if (Math.Abs(b.bottom - bottom) > 2 || Math.Abs((full ? from : to) - b.top) > 2) { done = false; continue; }
+                RECT area = info.rcWork;
+                area.bottom = to;
+                // Sin avisar al sistema: con el aviso, el Explorador vuelve a reservarla
+                if (SystemParametersInfo(0x2F, 0, ref area, 0)) MoveMaximized(monitor, from, to);
+            }
+        }
+        return done;
+    }
+
+    // Las ventanas ya maximizadas no se enteran del cambio: se ajusta su borde inferior
+    static void MoveMaximized(IntPtr monitor, int from, int to) {
+        EnumWindows(delegate(IntPtr h, IntPtr l) {
+            RECT r;
+            if (IsZoomed(h) && IsApp(h) && MonitorFromWindow(h, 2) == monitor && GetWindowRect(h, out r)
+                && r.bottom >= from && r.bottom - from < 40)
+                SetWindowPos(h, IntPtr.Zero, 0, 0, r.right - r.left, r.bottom - r.top + to - from, 0x4216);
+            return true;
+        }, IntPtr.Zero);
+    }
+
+    static void CheckArea() {
+        areaTries = 0;
+        areaTimer.Stop();
+        areaTimer.Start();
+    }
+
+    static void OnAreaTick(object sender, EventArgs e) {
+        if (IsAutoHide() || SetArea(true) || ++areaTries >= 10) areaTimer.Stop();
+    }
+
+    static void ToggleBar() {
+        SetAutoHide(!IsAutoHide());
+        // Con el foco en la barra, Windows no la esconde: se le devuelve a la app
+        if (hidden && IsApp(lastApp)) SetForegroundWindow(lastApp);
+    }
+
+    static void SetProfile(bool automatic) {
+        auto = automatic;
+        applied = previous = -1;
+        timer.Interval = 200;
+        timer.Enabled = auto;
+        if (!auto) {
+            if (processHook != IntPtr.Zero) UnhookWinEvent(processHook);
+            processHook = IntPtr.Zero;
+            hookedPid = 0;
+            SetAutoHide(false);
+        }
+        UpdateTray();
+    }
+
+    static void UpdateTray() {
+        string text = hidden ? "Mostrar la barra" : "Ocultar la barra";
+        autoItem.Checked = auto;
+        toggleItem.Text = text;
+        if (tray.Icon != null && tray.Text == text) return;
+        Icon old = tray.Icon;
+        tray.Text = text;
+        tray.Icon = DrawIcon(hidden);
+        if (old != null) { DestroyIcon(old.Handle); old.Dispose(); }
+    }
+
+    // Una barra con una flecha: abajo para ocultar, arriba para mostrar
+    static Icon DrawIcon(bool up) {
+        int n = SystemInformation.SmallIconSize.Width * 2;
+        using (var image = new Bitmap(n, n))
+        using (var g = Graphics.FromImage(image))
+        using (var pen = new Pen(Color.White, n * 0.09f)) {
+            g.SmoothingMode = SmoothingMode.AntiAlias;
+            pen.StartCap = pen.EndCap = LineCap.Round;
+            pen.LineJoin = LineJoin.Round;
+            float a = n * (up ? 0.52f : 0.26f), b = n * (up ? 0.26f : 0.52f);
+            g.DrawLines(pen, new[] { new PointF(n * 0.24f, a), new PointF(n * 0.5f, b), new PointF(n * 0.76f, a) });
+            g.DrawLine(pen, n * 0.16f, n * 0.82f, n * 0.84f, n * 0.82f);
+            return Icon.FromHandle(image.GetHicon());
+        }
+    }
+
+    // Windows 11 deja los iconos nuevos en el menu de iconos ocultos. Se saca una sola
+    // vez: si despues el usuario lo mueve, se respeta.
+    static bool ShowInBar() {
+        using (var root = Registry.CurrentUser.OpenSubKey(@"Control Panel\NotifyIconSettings")) {
+            if (root == null) return false;
+            foreach (string id in root.GetSubKeyNames())
+                using (var key = root.OpenSubKey(id, true)) {
+                    if (key == null || !Application.ExecutablePath.Equals(key.GetValue("ExecutablePath") as string, StringComparison.OrdinalIgnoreCase)) continue;
+                    if (key.GetValue("IsPromoted") == null) key.SetValue("IsPromoted", 1, RegistryValueKind.DWord);
+                    return true;
+                }
+        }
+        return false;
+    }
+
+    // Avisos que Windows manda a todas las ventanas
+    class Listener : NativeWindow {
+        readonly int taskbarCreated = RegisterWindowMessage("TaskbarCreated");
+        public Listener() { CreateHandle(new CreateParams()); }
+        protected override void WndProc(ref Message m) {
+            if (m.Msg == taskbarCreated) {               // el Explorador se reinicio
+                applied = previous = -1;
+                if (!auto) SetAutoHide(hidden);
+            }
+            // WM_SETTINGCHANGE del area de trabajo o WM_DISPLAYCHANGE
+            if ((m.Msg == 0x1A && (int)(long)m.WParam == 0x2F) || m.Msg == 0x7E) CheckArea();
+            base.WndProc(ref m);
+        }
     }
 
     // Mover y redimensionar solo se escucha en el proceso activo; asi el
@@ -128,6 +283,11 @@ static class AutoOcultar {
 
     static void OnEvent(IntPtr hook, uint ev, IntPtr h, int idObject, int idChild, uint thread, uint time) {
         if (idObject != 0 || idChild != 0) return;   // solo ventanas
+        if (ev == FOREGROUND) {
+            if (IsApp(h)) lastApp = h;
+            if (!hidden) CheckArea();
+        }
+        if (!auto) return;
         if (ev == FOREGROUND) FollowForeground();
         timer.Interval = 200;                        // agrupa rafagas de avisos
     }
@@ -149,9 +309,11 @@ static class AutoOcultar {
 
     [STAThread]
     static void Main(string[] args) {
-        if (args.Length > 0 && args[0].TrimStart('/', '-').ToLowerInvariant() == "detener") {
+        string command = args.Length > 0 ? args[0].TrimStart('/', '-').ToLowerInvariant() : "";
+        if (command != "") {
             EventWaitHandle running;
-            if (EventWaitHandle.TryOpenExisting(Stop, out running)) running.Set();
+            string name = command == "detener" ? Stop : command == "alternar" ? Toggle : null;
+            if (name != null && EventWaitHandle.TryOpenExisting(name, out running)) running.Set();
             return;
         }
         bool created;
@@ -166,17 +328,42 @@ static class AutoOcultar {
             IntPtr unused = ui.Handle;
             ThreadPool.RegisterWaitForSingleObject(stop, delegate { ui.BeginInvoke((MethodInvoker)Application.ExitThread); }, null, -1, true);
 
+            var toggle = new EventWaitHandle(false, EventResetMode.AutoReset, Toggle);
+            ThreadPool.RegisterWaitForSingleObject(toggle, delegate { ui.BeginInvoke((MethodInvoker)ToggleBar); }, null, -1, false);
+
             timer = new System.Windows.Forms.Timer { Interval = 200 };
             timer.Tick += OnTick;
+            areaTimer = new System.Windows.Forms.Timer { Interval = 150 };
+            areaTimer.Tick += OnAreaTick;
+
+            toggleItem = new MenuItem("", delegate { ToggleBar(); });
+            autoItem = new MenuItem("Ocultar sola al maximizar", delegate {
+                SetProfile(!auto);
+                File.WriteAllText(Config, auto ? "perfil=automatico" : "perfil=fijo");
+            });
+            tray = new NotifyIcon();
+            tray.ContextMenu = new ContextMenu(new[] { toggleItem, autoItem });
+            tray.MouseClick += delegate(object o, MouseEventArgs e) { if (e.Button == MouseButtons.Left) ToggleBar(); };
+
+            lastApp = GetForegroundWindow();
+            hidden = IsAutoHide();
+            SetProfile(File.Exists(Config) && File.ReadAllText(Config).Trim() == "perfil=automatico");
+            tray.Visible = true;
+            int tries = 0;
+            var promote = new System.Windows.Forms.Timer { Interval = 1000, Enabled = true };
+            promote.Tick += delegate { if (ShowInBar() || ++tries >= 60) promote.Dispose(); };
+
+            var listener = new Listener();
             callback = OnEvent;
             SetWinEventHook(FOREGROUND, FOREGROUND, IntPtr.Zero, callback, 0, 0, 0);
             SetWinEventHook(MOVESIZEEND, MOVESIZEEND, IntPtr.Zero, callback, 0, 0, 0);
             SetWinEventHook(MINIMIZESTART, MINIMIZEEND, IntPtr.Zero, callback, 0, 0, 0);
-            FollowForeground();
-            timer.Start();
 
             Application.Run();
+            GC.KeepAlive(listener);
+            tray.Visible = false;
             SetAutoHide(false);
+            SetArea(false);
             mutex.ReleaseMutex();
         }
     }

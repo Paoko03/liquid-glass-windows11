@@ -43,7 +43,7 @@ foreach ($v in $values) {
     Set-ItemProperty $v[0] -Name $v[1] -Value $v[2] -Type DWord
 }
 
-'3/3  Ocultar la barra al maximizar'
+'3/3  Boton para ocultar la barra'
 Copy-Item (Join-Path $PSScriptRoot 'AutoOcultar.cs'), (Join-Path $PSScriptRoot 'instalar-auto-ocultar.ps1') $home2 -Force
 & (Join-Path $home2 'instalar-auto-ocultar.ps1')
 
