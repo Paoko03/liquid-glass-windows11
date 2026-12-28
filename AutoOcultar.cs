@@ -55,6 +55,14 @@ static class AutoOcultar {
     [DllImport("user32.dll", CharSet = CharSet.Unicode)] static extern int RegisterWindowMessage(string name);
     [DllImport("user32.dll")] static extern bool DestroyIcon(IntPtr icon);
 
+    [ComImport, Guid("602D4995-B13A-429b-A66E-1935E44F4317"), InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
+    interface ITaskbarList2 {
+        void HrInit(); void AddTab(IntPtr h); void DeleteTab(IntPtr h); void ActivateTab(IntPtr h); void SetActiveAlt(IntPtr h);
+        void MarkFullscreenWindow(IntPtr h, [MarshalAs(UnmanagedType.Bool)] bool fullscreen);
+    }
+    [ComImport, Guid("56FDF344-FD6D-11d0-958A-006097C9A090")] class TaskbarList { }
+
+    const int GWL_STYLE = -16, FRAME = 0xC40000;    // WS_CAPTION | WS_THICKFRAME
     const int GWL_EXSTYLE = -20, TOPMOST = 0x8, TOOLWINDOW = 0x80, NOACTIVATE = 0x08000000;
     const uint FOREGROUND = 0x0003, MOVESIZEEND = 0x000B, MINIMIZESTART = 0x0016, MINIMIZEEND = 0x0017,
                OBJECT_DESTROY = 0x8001, LOCATIONCHANGE = 0x800B;
@@ -71,6 +79,8 @@ static class AutoOcultar {
 
     static System.Windows.Forms.Timer timer;        // perfil automatico
     static System.Windows.Forms.Timer areaTimer;    // area de las ventanas maximizadas
+    static System.Windows.Forms.Timer frontTimer;   // barra tapada por una marca vieja
+    static int frontTicks;
     static NotifyIcon tray;
     static MenuItem autoItem, toggleItem;
     static bool auto, hidden;
@@ -193,6 +203,46 @@ static class AutoOcultar {
         if (IsAutoHide() || SetArea(true) || ++areaTries >= 10) areaTimer.Stop();
     }
 
+    // Al salir de pantalla completa (F11), una app puede quedar marcada como si siguiera
+    // asi, y Windows deja la barra detras de ella. Si solo esta maximizada, se le quita
+    // la marca. En pantalla completa de verdad no tiene marco: la barra sigue detras.
+    static void FreeBars() {
+        foreach (string name in new[] { "Shell_TrayWnd", "Shell_SecondaryTrayWnd" }) {
+            IntPtr bar = IntPtr.Zero;
+            while ((bar = FindWindowEx(IntPtr.Zero, bar, name, null)) != IntPtr.Zero) {
+                if ((GetWindowLong(bar, GWL_EXSTYLE) & TOPMOST) != 0) continue;
+                IntPtr monitor = MonitorFromWindow(bar, 2);
+                EnumWindows(delegate(IntPtr h, IntPtr l) {
+                    if (!IsApp(h) || MonitorFromWindow(h, 2) != monitor || !Fills(h)) return true;
+                    if (!IsZoomed(h) || (GetWindowLong(h, GWL_STYLE) & FRAME) == 0) return false;
+                    Unmark(h);
+                    return true;
+                }, IntPtr.Zero);
+            }
+        }
+    }
+
+    static void Unmark(IntPtr h) {
+        object list = null;
+        try {
+            list = new TaskbarList();
+            ((ITaskbarList2)list).HrInit();
+            ((ITaskbarList2)list).MarkFullscreenWindow(h, false);
+        } catch (COMException) {                     // el Explorador se esta reiniciando
+        } finally { if (list != null) Marshal.ReleaseComObject(list); }
+    }
+
+    // Tres revisiones tras un aviso: Windows tarda un poco en mover la barra
+    static void CheckFront() {
+        frontTicks = 0;
+        frontTimer.Start();
+    }
+
+    static void OnFrontTick(object sender, EventArgs e) {
+        if (++frontTicks >= 3) frontTimer.Stop();
+        FreeBars();
+    }
+
     static void ToggleBar() {
         SetAutoHide(!IsAutoHide());
         // Con el foco en la barra, Windows no la esconde: se le devuelve a la app
@@ -205,9 +255,6 @@ static class AutoOcultar {
         timer.Interval = 200;
         timer.Enabled = auto;
         if (!auto) {
-            if (processHook != IntPtr.Zero) UnhookWinEvent(processHook);
-            processHook = IntPtr.Zero;
-            hookedPid = 0;
             SetAutoHide(false);
         }
         UpdateTray();
@@ -286,9 +333,10 @@ static class AutoOcultar {
         if (ev == FOREGROUND) {
             if (IsApp(h)) lastApp = h;
             if (!hidden) CheckArea();
+            FollowForeground();
         }
+        CheckFront();
         if (!auto) return;
-        if (ev == FOREGROUND) FollowForeground();
         timer.Interval = 200;                        // agrupa rafagas de avisos
     }
 
@@ -335,6 +383,8 @@ static class AutoOcultar {
             timer.Tick += OnTick;
             areaTimer = new System.Windows.Forms.Timer { Interval = 150 };
             areaTimer.Tick += OnAreaTick;
+            frontTimer = new System.Windows.Forms.Timer { Interval = 400 };
+            frontTimer.Tick += OnFrontTick;
 
             toggleItem = new MenuItem("", delegate { ToggleBar(); });
             autoItem = new MenuItem("Ocultar sola al maximizar", delegate {
@@ -358,6 +408,9 @@ static class AutoOcultar {
             SetWinEventHook(FOREGROUND, FOREGROUND, IntPtr.Zero, callback, 0, 0, 0);
             SetWinEventHook(MOVESIZEEND, MOVESIZEEND, IntPtr.Zero, callback, 0, 0, 0);
             SetWinEventHook(MINIMIZESTART, MINIMIZEEND, IntPtr.Zero, callback, 0, 0, 0);
+
+            FollowForeground();
+            CheckFront();
 
             Application.Run();
             GC.KeepAlive(listener);
