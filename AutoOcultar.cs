@@ -84,7 +84,8 @@ static class AutoOcultar {
     static NotifyIcon tray;
     static MenuItem autoItem, toggleItem;
     static bool auto, hidden;
-    static int areaTries;
+    static int areaTries, areaFights;
+    static DateTime areaSet;
     static IntPtr lastApp;
     static WinEventProc callback;   // referencia viva para que el GC no lo libere
     static IntPtr processHook;
@@ -158,9 +159,11 @@ static class AutoOcultar {
 
     // Windows reserva la franja de la barra visible. Se le devuelve a las ventanas
     // maximizadas; con full = false se vuelve a reservar (al cerrar el vigilante).
-    // Devuelve false si alguna barra aun se esta moviendo y hay que reintentar.
-    static bool SetArea(bool full) {
+    // Devuelve false si alguna barra aun se esta moviendo y hay que reintentar. Con
+    // apply = false solo mira. changed avisa si habia algo que cambiar.
+    static bool SetArea(bool full, bool apply, out bool changed) {
         bool done = true;
+        changed = false;
         foreach (string name in new[] { "Shell_TrayWnd", "Shell_SecondaryTrayWnd" }) {
             IntPtr bar = IntPtr.Zero;
             while ((bar = FindWindowEx(IntPtr.Zero, bar, name, null)) != IntPtr.Zero) {
@@ -173,6 +176,8 @@ static class AutoOcultar {
                 if (from == to) continue;
                 // Solo la franja de la barra: otras barras acopladas conservan la suya
                 if (Math.Abs(b.bottom - bottom) > 2 || Math.Abs((full ? from : to) - b.top) > 2) { done = false; continue; }
+                changed = true;
+                if (!apply) continue;
                 RECT area = info.rcWork;
                 area.bottom = to;
                 // Sin avisar al sistema: con el aviso, el Explorador vuelve a reservarla
@@ -193,14 +198,30 @@ static class AutoOcultar {
         }, IntPtr.Zero);
     }
 
+    // El Explorador vuelve a reservar la franja cuando recibe un aviso de cambio, y sus
+    // avisos llegan con retraso. Corregirlo de inmediato provoca otro aviso y las ventanas
+    // saltan sin parar. Por eso se espera un rato sin avisos, mas largo cada vez que el
+    // Explorador deshace el cambio, y tras varios intentos se deja quieto.
     static void CheckArea() {
+        bool recent = (DateTime.UtcNow - areaSet).TotalSeconds < 30;
+        if (!recent) areaFights = 0;
+        if (areaFights >= 4) return;
         areaTries = 0;
         areaTimer.Stop();
+        areaTimer.Interval = 500 << areaFights;
         areaTimer.Start();
     }
 
     static void OnAreaTick(object sender, EventArgs e) {
-        if (IsAutoHide() || SetArea(true) || ++areaTries >= 10) areaTimer.Stop();
+        bool changed;
+        if (IsAutoHide()) { areaTimer.Stop(); return; }
+        // Todas las pantallas a la vez, cuando ninguna barra se mueve: un solo cambio visible
+        if (!SetArea(true, false, out changed) && ++areaTries < 10) return;
+        areaTimer.Stop();
+        if (!changed) return;
+        areaFights++;
+        areaSet = DateTime.UtcNow;
+        SetArea(true, true, out changed);
     }
 
     // Al salir de pantalla completa (F11), una app puede quedar marcada como si siguiera
@@ -244,6 +265,7 @@ static class AutoOcultar {
     }
 
     static void ToggleBar() {
+        areaFights = 0;
         SetAutoHide(!IsAutoHide());
         // Con el foco en la barra, Windows no la esconde: se le devuelve a la app
         if (hidden && IsApp(lastApp)) SetForegroundWindow(lastApp);
@@ -381,7 +403,7 @@ static class AutoOcultar {
 
             timer = new System.Windows.Forms.Timer { Interval = 200 };
             timer.Tick += OnTick;
-            areaTimer = new System.Windows.Forms.Timer { Interval = 150 };
+            areaTimer = new System.Windows.Forms.Timer { Interval = 500 };
             areaTimer.Tick += OnAreaTick;
             frontTimer = new System.Windows.Forms.Timer { Interval = 400 };
             frontTimer.Tick += OnFrontTick;
@@ -416,7 +438,8 @@ static class AutoOcultar {
             GC.KeepAlive(listener);
             tray.Visible = false;
             SetAutoHide(false);
-            SetArea(false);
+            bool changed;
+            SetArea(false, true, out changed);
             mutex.ReleaseMutex();
         }
     }
